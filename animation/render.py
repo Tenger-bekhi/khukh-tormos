@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Хоёр зураг + «Нарны угаалга» ярианаас босоо (1080x1920) хөдөлгөөнт reel бичлэг үүсгэнэ.
+"""Гурван зураг + «Нарны угаалга» ярианаас босоо (1080x1920) хөдөлгөөнт reel бичлэг үүсгэнэ.
 
 Ажиллуулах:  python3 animation/render.py            -> animation/out/narny-ugaalga-reel.mp4
              python3 animation/render.py --preview  -> хурдан, бага чанартай хувилбар
@@ -361,6 +361,66 @@ def make_scene2(W, H, scale):
     return render
 
 
+def make_scene3(W, H, scale):
+    """Эмээ гэр дотор хүүхдийг арц хүжээр ариулж буй нь."""
+    src = enhance(os.path.join(HERE, "src", "scene3.jpg"), scale)
+    k = scale / 2.0
+    z = (W / 1080.0) / k
+    src = split_tone(src, (1.02, 1.0, 0.97), (0.92, 0.98, 1.06))
+    cam = Camera(W, H, src.shape)
+    sh, sw = src.shape[:2]
+    yy, xx = np.mgrid[0:sh, 0:sw].astype(np.float32)
+    # зурсан утааны хэсэг (долгионтуулна)
+    smoke_m = np.exp(-(((xx - 1880 * k) / (420 * k)) ** 2 + ((yy - 820 * k) / (700 * k)) ** 2))
+    stove = (1380 * k, 1760 * k)
+    glow = np.exp(-(((xx - stove[0]) / (520 * k)) ** 2 + ((yy - stove[1]) / (420 * k)) ** 2))
+    core = np.exp(-(((xx - stove[0]) / (110 * k)) ** 2 + ((yy - stove[1]) / (70 * k)) ** 2))
+    del yy, xx
+    ladle = (1560 * k, 1540 * k)
+    kettle = (1230 * k, 1150 * k)
+    motes = Particles(70, 21, W, H)
+    keys = [(0, 1240 * k, 1300 * k, 0.95 * z), (8, 1300 * k, 1300 * k, 1.15 * z)]
+    rng = np.random.default_rng(5)
+    ph = rng.uniform(0, 6.28, 4)
+
+    def render(t, keys_in=None, fx=()):
+        kk = keys if keys_in is None else [(a, x * k, y * k, sc * z) for a, x, y, sc in keys_in]
+        cx, cy, s = interp_keys(kk, t)
+        cam.set(cx, cy, s)
+        sx, sy = cam.mx, cam.my
+        m = cam.sample(smoke_m)
+        dx = m * (14 * k) * np.sin(sy * (0.008 / k) - t * 1.3)
+        dy = m * (6 * k) * np.sin(sx * (0.01 / k) + t * 0.9)
+        frame = cam.sample(src, dx, dy)
+        fl = 0.75 + 0.25 * np.mean([math.sin(t * f + p) for f, p in zip([6.1, 9.7, 15.3, 21.9], ph)])
+        frame = frame + cam.sample(glow)[..., None] * 0.13 * fl * np.array([0.3, 0.6, 1.0], np.float32)
+        frame = frame + cam.sample(core)[..., None] * 0.45 * fl * np.array([0.35, 0.75, 1.0], np.float32)
+        # хүжний утаа шанаганаас, цайны уур данхнаас
+        st = np.zeros((H, W), np.float32)
+        for (ox, oy), n, hgt, spread, amp in ((ladle, 26, 1500, 150, 0.15), (kettle, 10, 700, 70, 0.08)):
+            bx, by = cam.to_out(ox, oy)
+            for i in range(n):
+                u = ((t * 0.22 + i / n) % 1.0)
+                px = bx + math.sin(u * 6 + i * 0.7 + t * 0.6) * 55 * s * (0.3 + u) + u * 180 * s
+                py = by - u * hgt * s
+                r = (14 + u * spread) * s
+                soft_blob(st, px, py, r, amp * math.sin(math.pi * u) ** 0.8)
+        st = cv2.GaussianBlur(st, (0, 0), 14)[..., None]
+        frame = frame + (np.array([0.95, 0.94, 0.93], np.float32) - frame) * st
+        # гэрлийн тоос
+        lay = np.zeros((H, W), np.float32)
+        for i in range(len(motes.x)):
+            x = (motes.x[i] + 18 * math.sin(t * 0.3 + motes.ph[i]) + t * 6) % W
+            y = (motes.y[i] - t * (8 + 14 * motes.z[i])) % H
+            a = 0.25 + 0.25 * math.sin(t * 1.7 + motes.ph[i])
+            cv2.circle(lay, (int(x), int(y)), 1 + int(2 * motes.z[i]), a, -1, cv2.LINE_AA)
+        lay = cv2.GaussianBlur(lay, (0, 0), 1.3)[..., None]
+        frame = frame + lay * np.array([0.6, 0.8, 1.0], np.float32) * 0.6
+        return frame
+
+    return render
+
+
 def make_end(W, H):
     logo = cv2.imread(os.path.join(ROOT, "img", "logo-white.png"), cv2.IMREAD_UNCHANGED)
     return logo
@@ -468,9 +528,11 @@ SEGMENTS = [
     # Тархи, мэдрэлийн тогтолцоо сэргэх
     (69.0, 75.0, 1, [(0, 1080, 1320, 1.15), (6, 1100, 1280, 0.7)], ("nerve",)),
     # Гурвантаа мөргөөд гэртээ харих
-    (75.0, 81.0, 2, [(0, 1900, 1500, 1.1), (6, 2150, 1550, 1.25)], ("sun",)),
-    # Арц ганга хомоолоор ариулах, сэтгэл тунгалаг
-    (81.0, 87.2, 2, [(0, 1300, 2150, 1.3), (6.2, 1400, 1750, 0.95)], ("incense",)),
+    (75.0, 78.3, 2, [(0, 1900, 1500, 1.1), (3.3, 2150, 1550, 1.3)], ("sun",)),
+    # Гэртээ: эмээ арц ганга хомоолоор ариулна
+    (78.3, 83.0, 3, [(0, 1380, 1350, 0.9), (4.7, 1420, 1350, 1.0)], ()),
+    # Сэтгэлээ ариун тунгалаг байлгах — хүүхдийн нүүр, хүжний утаа
+    (83.0, 87.2, 3, [(0, 1650, 1450, 1.3), (4.2, 1720, 1400, 1.5)], ()),
 ]
 TOTAL = 90.0
 XF = 0.8
@@ -518,12 +580,12 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 
     if args.stills:
-        for name in ("scene1", "scene2"):
+        for name in ("scene1", "scene2", "scene3"):
             f = enhance(os.path.join(HERE, "src", name + ".jpg"), 2.0)
             cv2.imwrite(os.path.join(OUT_DIR, name + "-enhanced.jpg"), (f * 255).astype(np.uint8),
                         [cv2.IMWRITE_JPEG_QUALITY, 93])
 
-    scenes = {1: make_scene1(W, H, scale), 2: make_scene2(W, H, scale)}
+    scenes = {1: make_scene1(W, H, scale), 2: make_scene2(W, H, scale), 3: make_scene3(W, H, scale)}
     logo = make_end(W, H)
     lw = int(W * 0.30)
     logo = cv2.resize(logo, (lw, int(logo.shape[0] * lw / logo.shape[1])), interpolation=cv2.INTER_AREA)
