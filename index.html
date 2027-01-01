@@ -280,7 +280,7 @@ const S=[
   lead:"Таны сүнс, хүрд, далд ухамсрын байдлыг тодорхойлж, илэрсэн гэмтэл, гадны нөлөөг засал, цэвэрлэгээгээр арилгана.",
   diag:["Сүнсний оношилгоо","Сүнсний гарвал, өгөгдөл, авьяас билиг, тохирох ажил мэргэжлийн оношилгоо","Хүрдний оношилгоо","Биед холбоос үүсгэсэн гадны биетийн оношилгоо"],
   zasal:["Сүнсний гэмтэл, эрчим засал","Сүнсэн дэх харваа, намнаа, дайрлагыг илрүүлэх үзлэг, засал, цэвэрлэгээ","Хүрдний засал","Гаднын биетийг салгах тусгай засал"]},
- {id:"tenger",bg:"plum",title:"Тэнгэрийн болон удмын оношилгоо, засал",br:"tuv",
+ {id:"tenger",bg:"plum",hours:{days:[1,2,3,4,5,6],slots:["11:00","12:00","13:00","14:00","15:00","16:00","17:00"]},title:"Тэнгэрийн болон удмын оношилгоо, засал",br:"tuv",
   imgs:[["tenger",""]],
   body:`<h4>Тэнгэрийн оношилгоо, заслууд</h4>${L(["Ханийн тэнгэр","Үрийн тэнгэр","Эд баялагийн тэнгэр","Эжий тэнгэр","Эцэг тэнгэр","Хүргэн бэрийн тэнгэр","Эвийн тэнгэр","Ангийн тэнгэр","Андын тэнгэр","Бусад тэнгэрүүд"],"chips")}
    <h4>Удмын жатга, хорлол — оношилгоо, заслууд</h4>
@@ -322,6 +322,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const fmt=n=>n.slice(0,4)+" "+n.slice(4);
 const ico={ph:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+ clk:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg>',
  pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'};
 
 
@@ -333,7 +334,7 @@ const gal=s=>{const n=s.imgs.length,span=n>1?(6%(n-1)==0?6/(n-1):3):6;
  return `<div class="gal">${s.imgs.map(([f,c])=>`<button type="button" data-lb="img/${f}.jpg" style="--s:${span}"${n==2?' class="w"':""} aria-label="Зураг томруулах"><img src="img/${f}.jpg" alt="${esc(c||s.title)}" loading="lazy" decoding="async">${c?`<figcaption>${esc(c)}</figcaption>`:""}</button>`).join("")}</div>`};
 $("sections").innerHTML=S.map((s,i)=>{const b=B[s.br];
  const info=`<div>${s.logo?`<div class="badge"><img src="img/${s.logo[0]}.jpg" alt=""><span>${s.logo[1]}</span></div>`:""}<span class="kick">${s.kick||b.name}</span><h2>${s.title}</h2>${s.body}
-  <div class="ct"><div>${ico.ph}<span>${b.ph.map(p=>`<a href="tel:${p}">${fmt(p)}</a>`).join(", ")}</span></div><div>${ico.pin}<span>${esc(b.addr)}${s.kick?", "+esc(b.name):""}</span></div></div>
+  <div class="ct">${s.hours?`<div>${ico.clk}<span><b>Даваа – Бямба · 11:00 – 18:00</b> · Ням амарна</span></div>`:""}<div>${ico.ph}<span>${b.ph.map(p=>`<a href="tel:${p}">${fmt(p)}</a>`).join(", ")}</span></div><div>${ico.pin}<span>${esc(b.addr)}${s.kick?", "+esc(b.name):""}</span></div></div>
   <div class="act"><button class="${s.bg?"b-gold":"b-plum"}" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a>${s.id=="anag"?"":`<a class="btn b-line" href="${PAGE}" target="_blank" rel="noopener">Facebook</a>`}</div></div>`;
  if(s.feat)return `<section class="band feat" id="${s.id}"><div class="wrap">
   <button type="button" class="fhero" data-lb="img/${s.imgs[0][0]}.jpg" aria-label="Зураг томруулах"><img src="img/${s.imgs[0][0]}.jpg" alt="${esc(s.imgs[0][1])}"><span class="fcap"><span class="kick">${b.name}</span><h2>${s.title}</h2><span class="hrs">Даваа – Бямба · 11:00 – 18:00</span></span></button>
@@ -379,7 +380,7 @@ f.addEventListener("submit",e=>{e.preventDefault();
  const miss=[!nm&&"нэр",ph.length<8&&"8 оронтой утасны дугаар",!d&&"өдөр",!t&&"цаг"].filter(Boolean);
  if(miss.length){$("er").textContent="Дутуу: "+miss.join(", ");return}
  const hs=S.find(x=>x.id==$("svc").value).hours;
- if(hs){const [yy,mm,dd0]=d.split("-").map(Number),wd=new Date(yy,mm-1,dd0).getDay();if(!hs.days.includes(wd)){$("er").textContent="Энэ үйлчилгээ Даваа – Бямба гарагт 11:00 – 18:00 цагт ажиллана. Өөр өдөр сонгоно уу.";return}}
+ if(hs){const [yy,mm,dd0]=d.split("-").map(Number),wd=new Date(yy,mm-1,dd0).getDay();if(!hs.days.includes(wd)){$("er").textContent="Энэ үйлчилгээ Даваа – Бямба гарагт 11:00 – 18:00 цагт ажиллана. Ням гараг амарна, өөр өдөр сонгоно уу.";return}}
  const s=S.find(x=>x.id==$("svc").value),b=B[s.br],[y,m,dd]=d.split("-");
  const txt=`Сайн байна уу! ${s.cta||"Цаг авах"} хүсэлтэй байна.\nҮйлчилгээ: ${s.title}\nӨргөө: ${b.name}\nӨдөр: ${y}.${m}.${dd}, ${t}\nНэр: ${nm}\nУтас: ${ph}${$("nt").value.trim()?"\nТайлбар: "+$("nt").value.trim():""}`;
  $("msg").textContent=txt;
