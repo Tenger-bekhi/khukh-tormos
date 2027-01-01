@@ -2,111 +2,248 @@
 <html lang="mn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Хөх төрмөс каталог</title>
-<meta name="description" content="Хөх төрмөс төвийн үйлчилгээний каталог: оношилгоо, засал, тахилга, амралт сувилал, хүүхдийн хөгжил, сургалт. Онлайнаар цаг авах.">
-<meta property="og:title" content="Хөх төрмөс — үйлчилгээний каталог">
-<meta property="og:description" content="Оношилгоо, засал, тахилга, амралт сувилал, хүүхдийн хөгжил, сургалт. Цагаа онлайнаар захиална уу.">
-<meta property="og:image" content="https://haliun13.github.io/khukh-tormos/img/p1.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тэнгэр Бэхи Өргөө</title>
+<meta name="description" content="Тэнгэр Бэхи Өргөө — 2014 оноос Монголчуудын язгуур өв соёл, уламжлалт зан заншил, эртний эрдэм мэдлэгийг түгээж буй байгууллага. Сүнс, тэнгэрийн оношилгоо, засал, анагаахуйн өргөө, тахилга, амралт сувилал, хүүхэд хөгжил, сургалтууд.">
+<meta property="og:title" content="Тэнгэр Бэхи Өргөө">
+<meta property="og:description" content="Оношилгоо, засал, тахилга, амралт сувилал, хүүхэд хөгжил, сургалтууд. Цагаа онлайнаар захиална уу.">
+<meta property="og:image" content="https://haliun13.github.io/khukh-tormos/img/intro.jpg">
 <meta property="og:url" content="https://haliun13.github.io/khukh-tormos/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#5a3f41">
-<link rel="apple-touch-icon" href="img/p1.jpg">
+<meta name="theme-color" content="#1a1113">
+<link rel="icon" href="img/logo-dark.png">
+<link rel="apple-touch-icon" href="img/logo-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4eeeb;--card:#fff;--ink:#2b1f20;--mute:#6e5b5c;--plum:#5a3f41;--rose:#a97a7c;--acc:#8e3b46;--line:#e3d7d3}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d1415;--card:#2a1d1f;--ink:#f3e9e7;--mute:#c2adab;--acc:#e79aa5;--line:#44322f}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1d1415;--card:#2a1d1f;--ink:#f3e9e7;--mute:#c2adab;--acc:#e79aa5;--line:#44322f}
+:root{--night:#1a1113;--plum:#5a3f41;--plum2:#3d2a2c;--rose:#d9b2b0;--gold:#d2a54c;--paper:#f8f4f1;--ink:#2a1d1f;--mute:#6f5d5e;--line:#e7dcd8;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Montserrat,Arial,sans-serif;line-height:1.1;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Open Sans",Arial,sans-serif;overflow-x:hidden}
+h1,h2,h3,h4{font-family:Montserrat,Arial,sans-serif;line-height:1.1;margin:0;font-weight:600}
+p{margin:0}
 img{max-width:100%;display:block}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-button,.btn{font:600 16px/1 "Open Sans",Arial,sans-serif;min-height:44px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.pri{background:#fff;color:var(--plum)}
-.dk{background:var(--plum);color:#fff}
-.gh{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.band{padding-block:clamp(56px,8vw,112px)}
+.dark{background:var(--night);color:#f4e9e7}
+.plum{background:var(--plum);color:#fff}
+button,.btn{font:600 16px/1 "Open Sans",Arial,sans-serif;min-height:48px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.b-gold{background:var(--gold);color:#22160f}
+.b-white{background:#fff;color:var(--plum)}
+.b-line{background:transparent;color:inherit;border:1.5px solid currentColor}
+.b-plum{background:var(--plum);color:#fff}
+.kick{font:600 15px "Open Sans",Arial,sans-serif;color:var(--gold);margin-bottom:12px;display:block}
 
-header{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.logo{font:700 19px Montserrat,Arial,sans-serif;display:flex;align-items:center;gap:10px}
-.logo svg{width:30px;height:30px}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(26,17,19,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px Montserrat,Arial,sans-serif;white-space:nowrap}
+.brand img{width:34px;height:34px;object-fit:contain}
+header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+header nav::-webkit-scrollbar{display:none}
+header nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;color:#e9d9d7}
+header nav a:hover{background:rgba(255,255,255,.1)}
+header .cta{min-height:42px;padding:10px 18px;font-size:15px;flex:none}
+@media(max-width:980px){header nav{display:none}header .cta{margin-left:auto}}
 
-.hero{position:relative;color:#fff;background:var(--plum)}
-.hero img{width:100%;height:clamp(260px,42vw,460px);object-fit:cover;opacity:.75}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(90,63,65,0) 20%,#5a3f41 96%)}
-.hero .wrap{position:absolute;inset:auto 0 0;z-index:1;padding-bottom:clamp(24px,4vw,48px)}
-.hero h1{font-size:clamp(32px,5.2vw,52px);font-weight:600;max-width:16ch}
-.hero p{max-width:60ch;margin:12px 0 0;font-size:17px;color:#f3e6e4}
+/* hero */
+.hero{position:relative;min-height:min(100vh,900px);display:flex;align-items:flex-end;color:#fff;background:#120b0c url(img/intro.jpg) center/cover no-repeat;padding-top:120px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,11,12,.35) 0%,rgba(18,11,12,.15) 35%,rgba(26,17,19,.92) 88%,var(--night) 100%)}
+.hero .wrap{position:relative;padding-bottom:clamp(40px,6vw,72px);width:100%}
+.hero .mark{width:clamp(72px,9vw,110px);margin-bottom:22px;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5))}
+.hero h1{font-size:clamp(40px,7.5vw,84px);font-weight:700;letter-spacing:-.01em;max-width:12ch}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin-top:18px;color:#f1e3e1}
+.hero .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:clamp(40px,6vw,64px);background:rgba(255,255,255,.14);border-radius:18px;overflow:hidden}
+.stats div{background:rgba(26,17,19,.75);padding:20px 22px}
+@media(max-width:700px){.stats div:last-child:nth-child(odd){grid-column:1/-1}}
+.stats b{display:block;font:700 clamp(28px,3.4vw,40px)/1 Montserrat,Arial,sans-serif;color:#fff}
+.stats span{font-size:14px;color:#d7c4c2;display:block;margin-top:8px}
 
-.stats{background:var(--plum);color:#fff;padding-bottom:28px}
-.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stats div b{display:block;font:700 30px Montserrat,Arial,sans-serif}
-.stats div span{color:#e6d3d1;font-size:14px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.about h2{font-size:clamp(32px,4.4vw,50px)}
+.about .txt p{margin-top:18px;font-size:17px;color:#46373a}
+.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,3vw,36px);box-shadow:0 20px 50px -30px rgba(58,38,40,.35)}
+.panel h3{font-size:22px;margin-bottom:16px}
+.olist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.olist>li{padding-left:28px;position:relative}
+.olist>li::before{content:"";position:absolute;left:4px;top:.55em;width:11px;height:11px;border:2px solid var(--gold);border-radius:50%}
+.olist ul{margin:8px 0 2px;padding-left:18px;color:var(--mute);font-size:15px}
+.olist ul li{margin-bottom:4px}
+.quote{margin-top:clamp(40px,5vw,64px);background:var(--plum);color:#fff;border-radius:24px;padding:clamp(28px,4vw,48px);font:500 clamp(19px,2.2vw,26px)/1.4 Montserrat,Arial,sans-serif;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.quote img{width:clamp(56px,7vw,84px)}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+@media(max-width:560px){.quote{grid-template-columns:1fr}}
 
-nav.f{position:sticky;top:64px;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.f .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
-nav.f button{flex:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:15px}
-nav.f button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
+/* service overview */
+.over h2{font-size:clamp(30px,4vw,46px);max-width:18ch}
+.cards{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.card{flex:1 1 260px;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;text-decoration:none;color:#fff;background:var(--plum2)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(26,17,19,.9))}
+.card div{position:absolute;inset:auto 0 0;padding:20px;z-index:1}
+.card h3{font-size:21px}
+.card span{font-size:14px;color:#e6d3d1;display:block;margin-top:6px}
 
-main{padding-block:28px 56px}
-.intro{background:var(--plum);color:#fff;padding-block:28px 24px}
-.intro h1{font-size:clamp(30px,5vw,44px);font-weight:600}
-.intro p{margin:8px 0 0;color:#e6d3d1}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:28px;max-width:1120px;margin:0 auto}
-.svc{display:grid;gap:12px;align-content:start}
-.svc[hidden]{display:none}
-.pst{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(43,31,32,.18);background:var(--plum);aspect-ratio:4/5}
-.pst img{width:100%;height:auto;display:block;image-rendering:auto}
-.hot{position:absolute;padding:0;min-height:0;background:transparent;border-radius:999px;cursor:pointer}
-.hot:hover{background:rgba(255,255,255,.18)}
-.act{display:flex;flex-wrap:wrap;gap:8px}
-.act>*{flex:1 1 auto}
-footer{background:var(--plum);color:#f3e6e4;padding-block:36px}
-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
-footer h3{font-size:17px;color:#fff;margin-bottom:6px}
-footer p{margin:0;font-size:15px}
+/* service sections */
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.svc.rev .gal{order:2}
+.svc h2{font-size:clamp(30px,4vw,46px)}
+.svc .lead{font-size:17px;margin-top:16px;color:#4a3a3c}
+.dark .svc .lead,.plum .svc .lead{color:#e6d6d4}
+.svc h4{font:600 15px "Open Sans",Arial,sans-serif;color:var(--mute);margin:26px 0 10px}
+.dark .svc h4,.plum .svc h4{color:#cdb6b3}
+.blist{margin:0;padding-left:20px;columns:2 220px;column-gap:28px}
+.blist li{break-inside:avoid;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:15px}
+.dark .chips li,.plum .chips li{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+.ct{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:15px}
+.dark .ct,.plum .ct{border-color:rgba(255,255,255,.16)}
+.ct div{display:flex;gap:10px;align-items:flex-start}
+.ct svg{flex:none;width:18px;height:18px;margin-top:3px;fill:var(--gold)}
+.ct a{font-weight:600;text-decoration:none}
+.svc .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.badge{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.badge img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff}
+.badge span{font-size:14px;color:var(--mute)}
+.dark .badge span,.plum .badge span{color:#d7c4c2}
+@media(max-width:860px){.svc{grid-template-columns:1fr}.svc.rev .gal{order:0}}
 
-dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(30,18,20,.6)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:sticky;top:88px}
+.gal button{padding:0;min-height:0;border-radius:16px;overflow:hidden;background:#d9cfcb;grid-column:span var(--s,3);aspect-ratio:1;position:relative;display:block}
+.gal button:first-child,.gal button.w{grid-column:span 6;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal button:hover img{transform:scale(1.03)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(26,17,19,.75);color:#fff;font-size:13px;padding:4px 10px;border-radius:999px}
+@media(max-width:860px){.gal{position:static}}
+
+/* special blocks */
+.poem{margin-top:22px;border-left:3px solid var(--gold);padding:4px 0 4px 20px;font-style:italic;color:#4a3a3c;line-height:1.75}
+.dark .poem{color:#e6d6d4}
+.dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.dates div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px;text-align:center}
+.dates b{display:block;font:700 22px Montserrat,Arial,sans-serif;color:var(--gold)}
+.dates span{font-size:13px;color:#d7c4c2}
+@media(max-width:480px){.dates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}
+.big div b{display:block;font:700 44px/1 Montserrat,Arial,sans-serif;color:var(--plum)}
+.big div span{font-size:14px;color:var(--mute)}
+.prog{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;counter-reset:p}
+.prog li{counter-increment:p;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 48px;position:relative;font-size:15px}
+.prog li::before{content:counter(p);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font:600 13px/28px Montserrat,Arial,sans-serif;text-align:center}
+.motto{margin-top:18px;font:700 22px Montserrat,Arial,sans-serif;color:var(--plum)}
+.courses{columns:2 240px;column-gap:32px;margin:0;padding-left:20px}
+.courses li{break-inside:avoid;margin-bottom:8px}
+.courses li.new{font-weight:600;color:var(--gold)}
+.cimg{margin-top:32px;border-radius:20px;overflow:hidden;padding:0;min-height:0;width:100%;display:block;background:transparent}
+
+/* footer */
+footer{background:var(--night);color:#d9c7c5;padding-block:56px calc(40px + env(safe-area-inset-bottom))}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
+footer h3{font-size:17px;color:#fff;margin-bottom:8px}
+footer p{font-size:15px}
+footer .logos{display:flex;gap:16px;align-items:center;margin-bottom:36px;flex-wrap:wrap}
+footer .logos img{height:56px;width:auto;border-radius:12px}
+footer .copy{margin-top:40px;font-size:13px;color:#9d8886}
+
+/* dialogs */
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(20,12,14,.7)}
 .dh{background:var(--plum);color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:start;gap:12px}
-.dh h2{font-size:22px;font-weight:600}
-.dh p{margin:4px 0 0;color:#e6d3d1;font-size:14px}
-.dh button{background:rgba(255,255,255,.15);color:#fff;padding:0;width:44px;flex:none}
+.dh h2{font-size:22px}
+.dh p{margin-top:4px;color:#e6d3d1;font-size:14px}
+.x{background:rgba(255,255,255,.15);color:#fff;padding:0;width:44px;min-height:44px;flex:none}
 form,#done{padding:20px 24px 24px;display:grid;gap:14px}
 label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
-input,select,textarea{font:16px "Open Sans",Arial,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input,select,textarea{font:16px "Open Sans",Arial,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:46px;width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
-.slots button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);padding:10px 14px;font-size:15px}
+.slots button{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);padding:10px 14px;font-size:15px;min-height:44px}
 .slots button[aria-pressed=true]{background:var(--plum);color:#fff;border-color:var(--plum)}
-.err{color:var(--acc);font-size:14px;margin:0;min-height:1em}
-#done[hidden],form[hidden]{display:none}
-.msg{background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font:15px/1.6 "Open Sans",Arial,sans-serif;margin:0}
-.note{font-size:14px;color:var(--mute);margin:0}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.err{color:#a3303f;font-size:14px;min-height:1em}
+[hidden]{display:none!important}
+.msg{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:14px;white-space:pre-wrap;font:15px/1.6 "Open Sans",Arial,sans-serif;margin:0}
+.note{font-size:14px;color:var(--mute)}
+.dact{display:flex;flex-wrap:wrap;gap:10px}
+#lb{width:auto;max-width:calc(100vw - 24px);background:transparent;overflow:visible}
+#lb img{max-height:calc(100vh - 100px);max-width:calc(100vw - 24px);border-radius:14px;margin:0 auto}
+#lb .x{position:absolute;top:-52px;right:0;background:rgba(255,255,255,.2)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+
 <header><div class="wrap">
-  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#a97a7c"/><path d="M16 5c3 5 3 9 0 13-3-4-3-8 0-13zm-9 14c5-1 8 1 9 6-5 1-8-1-9-6zm18 0c-1 5-4 7-9 6 1-5 4-7 9-6z" fill="#fff"/></svg>Хөх төрмөс</div>
-  <button class="pri" type="button" data-book="">Цаг авах</button>
+  <a class="brand" href="#top"><img src="img/logo-white.png" alt="">Тэнгэр Бэхи Өргөө</a>
+  <nav aria-label="Цэс"><a href="#about">Бидний тухай</a><a href="#suns">Сүнс</a><a href="#tenger">Тэнгэр</a><a href="#anag">Анагаахуй</a><a href="#takh">Тахилга</a><a href="#amralt">Сувилал</a><a href="#tarkhi">Хүүхэд</a><a href="#surgalt">Сургалт</a></nav>
+  <button class="b-gold cta" type="button" data-book="">Цаг авах</button>
 </div></header>
 
-<section class="intro"><div class="wrap"><h1>Үйлчилгээний каталог</h1><p>Постер дээрх “Цаг авах” товчийг дарж цагаа захиална уу.</p></div></section>
+<section class="hero" id="top"><div class="wrap">
+  <img class="mark" src="img/logo-white.png" alt="Тэнгэр Бэхи Өргөөний тэмдэг">
+  <h1>Тэнгэр Бэхи Өргөө</h1>
+  <p>Монголчуудын язгуур өв соёл, уламжлалт зан заншил, эртний эрдэм мэдлэгийг түгээн дэлгэрүүлэх зорилгоор 2014 онд байгуулагдсан.</p>
+  <div class="act"><a class="btn b-gold" href="#services">Үйлчилгээ үзэх</a><button class="b-line" type="button" data-book="">Цаг авах</button></div>
+  <div class="stats">
+    <div><b>2014</b><span>онд байгуулагдсан</span></div>
+    <div><b>10</b><span>дахь жилдээ</span></div>
+    <div><b>100+</b><span>үндсэн гишүүд</span></div>
+    <div><b>1300</b><span>орчим дэмжигч гишүүд</span></div>
+    <div><b>16</b><span>боть судар хэвлэгдсэн</span></div>
+  </div>
+</div></section>
 
-<nav class="f" aria-label="Ангилал"><div class="wrap" id="cats"></div></nav>
+<section class="band" id="about"><div class="wrap">
+  <div class="about">
+    <div class="txt">
+      <span class="kick">Бидний тухай</span>
+      <h2>10 дахь жилдээ олон чиглэлд өргөжин ажиллаж байна</h2>
+      <p>Манай байгууллага нь 2014 онд Монголчуудын язгуур өв соёл, уламжлалт зан заншил, эртний эрдэм мэдлэгийг түгээн дэлгэрүүлэх зорилгоор байгуулагдаж, 10 дахь жилдээ үйл ажиллагаагаа олон чиглэлд өргөжүүлэн ажиллаж байна.</p>
+      <p>Манай бүлд хэлтэй, хэлгүй улаач, бөө гэгээн тархитан, бясалгагч, оюун бодлын хүчтэн, шидийн тамгатан үйл дамнэгч зэрэг далд ертөнц Тэнгэр оршихуйтай холбогддог Өвгүд, дээдэстэйгээ харьцдаг олон сайхан Тэнгэр заяат хүмүүс байдаг. Нийт 100 гаруй үндсэн гишүүдтэй, 1300 орчим дэмжигч гишүүдтэй.</p>
+      <p>Үндсэн үйл ажиллагаа нь судар бүтээл туурвих, сургалтууд зохион байгуулж байсан ч жилээс жилд өргөжин тэлсээр байна.</p>
+    </div>
+    <div class="panel">
+      <span class="kick">Хөх төрмөс Төв өргөө</span>
+      <h3>Үйл ажиллагаа</h3>
+      <ul class="olist">
+        <li>Сүнсний ерөнхий оношилгоо, ховс засал</li>
+        <li>Удмын болон тэнгэрийн оношилгоо</li>
+        <li>Тайлбар, зөвлөгөө, танилцуулга</li>
+        <li>Гаднын биетийн оношилгоо, тусгай засал</li>
+        <li>Удмыг өргөх тахилга заслууд
+          <ul><li>Галын, лусын, хурмастын, шим мандлын, савдгийн, хасын эзэд, өвгөдийн тахилгууд</li><li>Тэнгэрийн үйл, тахилгууд</li></ul></li>
+        <li>Тэнгэрийн заслууд, өршөөлд хамруулах, хань ижий, үр хүүхдийн заяа дуудах, хувь тавиланг өргөх засал, сургалтууд</li>
+        <li>Жамыг таниулах, ард түмнийг гэгээрүүлэх сургалт, тахилга, зан үйлүүд
+          <ul><li>Монгол ёс заншлын хорио цээрүүдийг таниулах, сургах</li><li>Сүнс болон бие хүний хөгжлийн сургалтууд</li></ul></li>
+      </ul>
+    </div>
+  </div>
+  <div class="quote"><img src="img/logo-white.png" alt=""><p>Хүний далд ухамсар, сүнс, хурд, удмын болон оршихуйн эзэд, тэнгэрийн оношилгоо, зөвлөгөөг байнга өгч, засал, тахилга, зан үйлүүдийг хийдэг.</p></div>
+</div></section>
 
-<main class="wrap"><div id="list"></div></main>
+<section class="band dark over" id="services"><div class="wrap">
+  <span class="kick">Үйлчилгээ</span>
+  <h2>Оношилгооноос сувилал, сургалт хүртэл</h2>
+  <div class="cards" id="cards"></div>
+</div></section>
 
-<footer><div class="wrap" id="branches"></div></footer>
+<div id="sections"></div>
+
+<footer><div class="wrap">
+  <div class="logos"><img src="img/logo-white.png" alt="Тэнгэр Бэхи Өргөө" style="height:48px"><img src="img/anag-logo.jpg" alt="Хайхэм Анагаахуйн өргөө"><img src="img/kids-logo.jpg" alt="Хүн төв"></div>
+  <div class="fgrid" id="branches"></div>
+  <p class="copy">© Тэнгэр Бэхи Өргөө · Хөх төрмөс</p>
+</div></footer>
 
 <dialog id="dlg" aria-labelledby="dt">
-  <div class="dh"><div><h2 id="dt">Цаг авах</h2><p id="dsub"></p></div><button type="button" id="x" aria-label="Хаах">✕</button></div>
+  <div class="dh"><div><h2 id="dt">Цаг авах</h2><p id="dsub"></p></div><button type="button" class="x" id="x" aria-label="Хаах">✕</button></div>
   <form id="f" novalidate>
     <label>Үйлчилгээ<select id="svc"></select></label>
     <div class="two">
@@ -114,85 +251,108 @@ input,select,textarea{font:16px "Open Sans",Arial,sans-serif;padding:11px 12px;b
       <label>Утасны дугаар<input id="ph" type="tel" inputmode="tel" autocomplete="tel" required placeholder="8 оронтой"></label>
     </div>
     <label>Өдөр<input id="dt1" type="date" required></label>
-    <div><label for="tm" style="margin-bottom:6px">Цаг</label>
-      <div class="slots" id="slots"></div><input id="tm" type="hidden"></div>
+    <div><label for="tm" style="margin-bottom:6px">Цаг</label><div class="slots" id="slots"></div><input id="tm" type="hidden"></div>
     <label>Нэмэлт тайлбар<textarea id="nt" rows="2" placeholder="Жишээ нь: анх удаа ирж байна"></textarea></label>
     <p class="err" id="er" role="alert"></p>
-    <button class="dk" type="submit" id="go">Хүсэлт бэлдэх</button>
+    <button class="b-plum" type="submit" id="go">Хүсэлт бэлдэх</button>
   </form>
   <div id="done" hidden>
     <p class="note">Таны захиалгын мэдээлэл бэлэн боллоо. Мессежийг хуулаад Facebook хуудас руу Messenger-ээр илгээх, эсвэл доорх дугаар руу залгаж цагаа баталгаажуулна уу.</p>
     <pre class="msg" id="msg"></pre>
-    <div class="act" id="dact"></div>
+    <div class="dact" id="dact"></div>
     <p class="note" id="cp" role="status"></p>
-    <button class="gh" type="button" id="again">Өөр цаг авах</button>
+    <button class="b-line" type="button" id="again" style="color:var(--plum)">Өөр цаг авах</button>
   </div>
 </dialog>
+<dialog id="lb" aria-label="Зураг"><button type="button" class="x" id="lbx" aria-label="Хаах">✕</button><img id="lbi" alt=""></dialog>
 
 <script>
 {
-// ==== ТОХИРГОО: үйлчилгээ бүрийн Facebook хуудас ====
-const FB = {takh:"https://www.facebook.com/share/1AG2n1ihkE/", tarkhi:"https://www.facebook.com/share/1E2N1yAByU/", _:"https://www.facebook.com/share/1BoUHvUw32/"};
+const FB={takh:"https://www.facebook.com/share/1AG2n1ihkE/",tarkhi:"https://www.facebook.com/share/1E2N1yAByU/",_:"https://www.facebook.com/share/1BoUHvUw32/"};
 const fb=id=>FB[id]||FB._;
-
-const B = {
-  tuv:{name:"Хөх төрмөс Төв өргөө",addr:"Тэнгис кино театрын өмнөх KFC баруун талд",ph:["94777988","99897482"]},
-  tuvS:{name:"Хөх төрмөс Төв өргөө",addr:"Тэнгис кино театрын өмнөх KFC баруун талд",ph:["94777988","99991355"]},
-  anag:{name:"Анагаахуйн өргөө",addr:"10-р хороолол, Хермес төвийн хойно “Сибирийн зуух” барилга, 602 тоот",ph:["91914525","96009708"]},
-  tsonj:{name:"Цонжин болдог дахь Хөх төрмөсийн хээрийн өргөө",addr:"Цонжин болдог",ph:["88342549","88835455"]},
-  tarkhi:{name:"Тархи хөгжлийн хүн үр төв",addr:"Эрдэнийн төгөл хотхон, 12-р байр",ph:["99036575","86555030"]}
+const B={
+ tuv:{name:"Хөх төрмөс Төв өргөө",addr:"Тэнгис кино театрын өмнөх KFC баруун талд",ph:["94777988","99897482"]},
+ tuvS:{name:"Хөх төрмөс Төв өргөө",addr:"Тэнгис кино театрын өмнөх KFC баруун талд",ph:["94777988","99991355"]},
+ anag:{name:"Хайхэм Анагаахуйн өргөө",addr:"10-р хороолол, Хермес төвийн хойно “Сибирийн зуух” барилга, 602 тоот",ph:["91914525","96009708"]},
+ tsonj:{name:"Цонжин болдог дахь Хөх төрмөсийн хээрийн өргөө",addr:"Цонжин болдог",ph:["88342549","88835455"]},
+ tarkhi:{name:"Тархи хөгжлийн Хүн үр төв",addr:"Эрдэнийн төгөл хотхон, 12-р байр",ph:["99036575","86555030"]}
 };
-const CATS=[["all","Бүгд"],["zasal","Оношилгоо, засал"],["takh","Тахилга"],["amralt","Амралт сувилал"],["hvvhed","Хүүхэд"],["surgalt","Сургалт"]];
+const L=(a,c)=>`<ul class="${c||"blist"}">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const S=[
- {id:"suns",p:"p1",btn:[760,707,1012,790],cat:"zasal",img:"suns",title:"Сүнс, хүрд, далд ухамсрын оношилгоо, засал",br:"tuv",
-  groups:[["Оношилгоо",["Сүнсний оношилгоо","Сүнсний гарвал, өгөгдөл, авьяас билиг, тохирох ажил мэргэжлийн оношилгоо","Хүрдний оношилгоо","Биед холбоос үүсгэсэн гадны биетийн оношилгоо"]],
-          ["Засал",["Сүнсний гэмтэл, эрчим засал","Сүнсэн дэх харваа, намнаа, дайрлагыг илрүүлэх үзлэг, засал, цэвэрлэгээ","Хүрдний засал","Гадны биетийг салгах тусгай засал"]]]},
- {id:"tenger",p:"p2",btn:[780,1200,1033,1283],cat:"zasal",img:"tenger",title:"Тэнгэрийн болон удмын оношилгоо, засал",br:"tuv",
-  groups:[["Тэнгэрийн оношилгоо, заслууд",["Ханийн тэнгэр","Үрийн тэнгэр","Эд баялагийн тэнгэр","Эжий тэнгэр","Эцэг тэнгэр","Хүргэн бэрийн тэнгэр","Эвийн тэнгэр","Ангийн тэнгэр","Андын тэнгэр","Бусад тэнгэрүүд"],1],
-          ["Удмын жатга, хорлол — оношилгоо, заслууд",[]],
-          ["Оршихуйн эздийн оношилгоо, заслууд",["Лус тив","Хурмаст тив","Савдаг тив","Эрлэг тив","Там тив / Галын засал","Шим мандал","Хас"],1]]},
- {id:"anag",p:"p3",btn:[767,1132,1019,1215],cat:"zasal",img:"urguu",title:"Анагаахуйн өргөө",sub:"Мэргэжлийн домч, засалч нарын ганцаарчилсан үйлчилгээ",br:"anag",
-  groups:[["",["Сүнс, хүрдний засал","Далд ухамсрын засал","Дотор эрхтний мутра бариа","Биеийн гал засал, төөнүүр эмчилгээ"]]]},
- {id:"takh",p:"p4",btn:[757,1190,1010,1273],cat:"takh",img:"takhilga",mini:"gal",title:"Тахилга тайлгууд",br:"tsonj",
-  lead:"Галын эзэд, онгод, өвөг дээдсийнхээ буян заяаг тосож, оршихуйн эздийн хамгаалалтад орох галын тахилгууд.",
-  groups:[["",["Ураг удмын галын тахилга","Голомтын галын тахилга","Өргөө гэрийн галын тахилга","Олон нийтийн их тахилгууд"]]]},
- {id:"amralt",p:"p5",btn:[765,1153,1018,1236],cat:"amralt",img:"ger",mini:"hool",title:"Амралт сувилал",sub:"Цонжин болдог дахь Хайхэм өргөө",br:"tsonj",cta:"Бүртгүүлэх",
-  groups:[["",["Домч, засалч багш нарын эмчилгээ","Өглөө, өдөр, оройн засал эмчилгээ, сувилал","5 цул, 6 сав эрхтний эрчмийн нөхөн сэргээлт","Ядарсан, чангарсан, тамирдсан биеийн нөхөн сэргээлт"]],
-          ["Нөхцөл",["Байгалийн цэвэр агаар","Эрүүл хүнс","Монгол гэр","00, душ"],1]]},
- {id:"tarkhi",p:"p6",btn:[757,1200,1010,1283],cat:"hvvhed",img:"tarkhi",mini:"shatar",title:"Тархи хөгжлийн хүн үр төв",sub:"6–14 насны хүүхдийн тархи зүрхийг хөгжүүлэх сургалт",br:"tarkhi",
-  groups:[["Хүүхдэд гарах үр дүн",["Суралцах чадвар дээшилнэ","Стресс, уур бухимдлаа барьж сурна","Анхаарал төвлөрөлт сайжирна","Бие махбодын чилээрхэл арилна","Зүрх сэтгэлийн траум эдгэрнэ","Харилцаа хандлага нь зөөлөн болно"]]]},
- {id:"surgalt",p:"p7",btn:[747,661,1049,748],cat:"surgalt",img:"surgalt",title:"Сургалтууд",sub:"“Хөх төрмөс” төвийн сургалтууд",br:"tuvS",cta:"Бүртгүүлэх",
-  groups:[["",["Чингис хааны 13 алтан зөн","Огторгуйн алтан зурхай","Күэн боловсрол","Улаачийн мэдвэл зохихуй","Тэнгэрийн изгү домч","Сүнс, сэтгэл засал","Зөнгийн сургалт","Дом, домын амь","Хувь заяаны мэргэч, мутра мэргэ","Оршихуйн алтан олом","Сүнсний онол","Квант толь, толин шид","АмьСүүУсҮсГал ба Амьсгал","Эсээ хайрлая, эсийн тухай","ДомЧинЧу","Өөрийгөө сэргээн програмчлах","Огторгуйн соматик","Ховс Эко","Шидийн сургалтууд","Оддын бясалгал","Бусад сургалтууд"],1]]}
+ {id:"suns",bg:"",title:"Сүнс, хүрд, далд ухамсрын оношилгоо, засал",short:"Сүнс, хүрдний оношилгоо",br:"tuv",
+  imgs:[["suns","Засал эмчилгээний өрөө"]],
+  body:`<h4>Оношилгоо</h4>${L(["Сүнсний оношилгоо","Сүнсний гарвал, өгөгдөл, авьяас билиг, тохирох ажил мэргэжлийн оношилгоо","Хүрдний оношилгоо","Биед холбоос үүсгэсэн гадны биетийн оношилгоо"])}
+   <h4>Засал</h4>${L(["Сүнсний гэмтэл, эрчим засал","Сүнсэн дэх харваа, намнаа, дайрлагыг илрүүлэх үзлэг, засал, цэвэрлэгээ","Хүрдний засал","Гаднын биетийг салгах тусгай засал"])}`},
+ {id:"tenger",bg:"plum",title:"Тэнгэрийн болон удмын оношилгоо, засал",short:"Тэнгэр, удмын засал",br:"tuv",
+  imgs:[["tenger",""]],
+  body:`<h4>Тэнгэрийн оношилгоо, заслууд</h4>${L(["Ханийн тэнгэр","Үрийн тэнгэр","Эд баялагийн тэнгэр","Эжий тэнгэр","Эцэг тэнгэр","Хүргэн бэрийн тэнгэр","Эвийн тэнгэр","Ангийн тэнгэр","Андын тэнгэр","Бусад тэнгэрүүд"],"chips")}
+   <h4>Удмын жатга, хорлол — оношилгоо, заслууд</h4>
+   <h4>Оршихуйн эздийн оношилгоо, заслууд</h4>${L(["Лус тив","Хурмаст тив","Савдаг тив","Эрлэг тив","Там тив / Галын засал","Шим мандал","Хас"],"chips")}`},
+ {id:"anag",bg:"",title:"Анагаахуйн өргөө",kick:"Хайхэм өргөө",short:"Хайхэм Анагаахуйн өргөө",br:"anag",logo:["anag-logo","Хайхэм Домнохуйн өргөө"],
+  imgs:[["anag1","Засал эмчилгээний танхим"],["anag2","Хүлээлгийн булан"]],
+  body:`<p class="lead">Эртний анагаахуйн эрдмийг Тэнгэрийн домнохуйн эрдэмтэй хослуулан Монгол хүн бүрийг цоо эрүүл болгохын төлөө зүтгэж буй манай ХайХэм Домнохуйн өргөөний хамт олон урьж байна.</p>
+   <p class="lead">Монголоо сайхан болгоё, Монголчуудаа эрүүл байлгая гэсэн чинхүү сэтгэл өвөрлөн, өндөр өвгөдийн оюун билиг, суу ухаан дор хичээн суралцаж, хийж бүтээж явахад</p>
+   <p class="poem">Тэнгэрт аяндаа тэтгэгдэж<br>Газарт аяндаа ивээгдэж<br>Хэнээс ч гуйх хэрэггүй<br>Хаанаас ч эрэх шаардлагагүй<br>Оройн дээд эрдэм мэдлэг<br>Онцгой гойд шид хүч, яснаас ясаанд<br>Цуснаас цусанд өвлөгдөн ирдгийн баталгаа</p>
+   <p class="motto">Монголын сэргэн мандлын төлөө хамтдаа урагшилья.</p>
+   <h4>Үйл ажиллагаа, засал эмчилгээ</h4>${L(["Сэтгэлийн өвчнийг анагаах засал эмчилгээ","Сүнсний өвчнийг анагаах засал эмчилгээ","Далд ухамсар, хурд, сүнсний засал эмчилгээ","Махан биеийн чилээ, зовиурыг анагаах засал, бариа засал","Ядаргаа тайлах, нойргүйдлийг арилгах, айдас арилгах засал","Тархи сэргээх, ой тогтоолт сайжруулах засал эмчилгээ","Био эрчмийн цахилгаан бариа засал","Хөдөлгөөн засал, амьсгалын засал"])}`},
+ {id:"takh",bg:"dark",title:"Тахилга тайлгууд",short:"Галын тахилгууд",br:"tsonj",
+  imgs:[["takh1","Их тахилга"],["takh2","Галын тахилга"],["takh3","Хээрийн өргөө"]],
+  body:`<p class="lead">Галын эзэд, онгод, өвөг дээдсийнхээ буян заяаг тосож, оршихуйн эздийн хамгаалалтад орох галын тахилгууд.</p>
+   <h4>Их тахилгууд</h4>
+   <p class="lead" style="margin-top:0">Жил бүрийн өдөр, шөнө тэнцдэг өдөр, нар буцдаг өдөр, хамгийн урт шөнө, хамгийн богино өдөр гэх мэт онцгой өдрүүдийг тохиолдуулан Болор ээж тахилга, Удган ээж тахилга, Солир ээж тахилга, Аугаа эриний тахилга гэх мэт Их тахилгуудыг энэхүү өргөөндөө хийж байна.</p>
+   <div class="dates"><div><b>3/22</b><span>хаврын тэнцэл</span></div><div><b>6/22</b><span>зуны туйл</span></div><div><b>9/22</b><span>намрын тэнцэл</span></div><div><b>12/22</b><span>өвлийн туйл</span></div></div>
+   <h4>Тахилгууд</h4>${L(["Голомтын галын засал, тахилга","Удмын галын засал, тахилга","Ургийн галын засал, тахилга","Өргөө гэрийн галын тахилга","Олон нийтийн их тахилгууд"])}`},
+ {id:"amralt",bg:"",title:"Хайхэм сувилал",kick:"Амралт сувилал · Цонжин болдог",short:"Амралт сувилал",br:"tsonj",cta:"Бүртгүүлэх",
+  imgs:[["amr3","Монгол гэр"],["amr2","Гэрийн дотор"],["amr1","Байгалийн цэвэр агаар"],["amr4","Эрүүл хүнс"],["amr5","00, душ"]],
+  body:`<div class="big"><div><b>10</b><span>хоногийн хөтөлбөр</span></div><div><b>10</b><span>өөр эмчилгээ өдөр бүр</span></div></div>
+   <p class="lead">10 хоногийн хөтөлбөртэй 10 өөр эмчилгээ өдөр бүр явагддаг.</p>
+   <h4>Хөтөлбөрт</h4>${L(["Домч, засалч багш нарын эмчилгээ","Өглөө, өдөр, оройн засал эмчилгээ, сувилал","5 цул, 6 сав эрхтний эрчмийн нөхөн сэргээлт","Ядарсан, чангарсан, тамирдсан биеийн нөхөн сэргээлт"])}
+   <h4>Нөхцөл</h4>${L(["Байгалийн цэвэр агаар","Эрүүл хүнс","Монгол гэр","00, душ"],"chips")}`},
+ {id:"tarkhi",bg:"",title:"Тархи хөгжлийн Хүн үр төв",kick:"Хүүхэд хөгжил · 6–14 нас",short:"Хүүхэд хөгжил",br:"tarkhi",logo:["kids-logo","Эрдэм шинжилгээ, судалгаа хөгжлийн Хүн төв"],
+  imgs:[["kid1","Амьсгалын дасгал"],["kid2","Үг яриаг хөгжүүлэх"],["kid3","Оюуны тоглоом"],["kid4","Хамтын хичээл"]],
+  body:`<p class="lead">6–14 насны хүүхдийн тархи, зүрхийг хөгжүүлэх сургалт. Дараах хөтөлбөрийн дагуу хүүхдийг өв тэгш хөгжүүлж, Монгол хүний язгуур чанарыг сэргээж, авьяастан, суутан, сод хүмүүнийг бэлтгэж эхэллээ.</p>
+   <h4>22 хөтөлбөр</h4>${L(["Мэдрэхүйг хөгжүүлэх","Амьсгалыг хөгжүүлэх","Ухамсрыг хөгжүүлэх","Үг, яриаг хөгжүүлэх","Бодлыг хөгжүүлэх","Зүрх, сэтгэлийг хөгжүүлэх","Цээжийг хөгжүүлэх","Ой тогтоолтыг хөгжүүлэх","Авьяасыг хөгжүүлэх","Сэтгэхүйг хөгжүүлэх","Зөн билигийг хөгжүүлэх","Оюуныг хөгжүүлэх","Ухааныг хөгжүүлэх","Хүнийг хөгжүүлэх","Гавлыг хөгжүүлэх","Суу билигийг хөгжүүлэх","Генийг хөгжүүлэх","Хүйг хөгжүүлэх","Соёлоор хөгжүүлэх","Язгуурыг хөгжүүлэх","Угсааг хөгжүүлэх","Үйл хөдлөлийг хөгжүүлэх"],"prog")}
+   <p class="motto">ХҮН боловсролтон болгох</p>
+   <h4>Хүүхдэд гарах үр дүн</h4>${L(["Суралцах чадвар дээшилнэ","Стресс, уур бухимдлаа барьж сурна","Анхаарал төвлөрөлт сайжирна","Бие махбодын чилээрхэл арилна","Зүрх сэтгэлийн траум эдгэрнэ","Харилцаа хандлага нь зөөлөн болно"])}`},
+ {id:"surgalt",bg:"plum",title:"Сургалтууд",kick:"“Хөх төрмөс” төвийн сургалтууд",short:"Сургалтууд",br:"tuvS",cta:"Бүртгүүлэх",wide:1,
+  imgs:[["courses",""]],
+  body:`${L(["Эртний их мэргэдийн ухааныг өртөөлөн буулгасан 16 боть судар хэвлэгдэн, уншигчдын хүртээл болсон билээ.","Шинжлэх ухааны мэдлэгийг Монгол өвгөдийн ухаан, өв соёлтой хамтруулан тайлж таниулах олон төрлийн сургалт, заслууд явуулж байна."],"olist")}
+   <h4>Үүнд:</h4>
+   <ul class="courses">${["Чингис хааны 13 алтан зөн","Огторгуйн алтан зурхай","Күэн боловсрол","Улаачийн мэдвэл зохихуй","Тэнгэрийн изгү домч","Бөө гэгээн тархитан","Сүнс, сэтгэл засал","Зөнгийн сургалт","Дом, домын амь","Хувь заяаны мэргэч, мутра мэргэ","Оршихуйн алтан олом","Сүнсний онол","Квант толь, толин шид","АмьСүүУсҮсГал ба Амьсгал","Эсээ хайрлая, эсийн тухай","ДомЧинЧу","Өөрийгөө сэргээн програмчлах","Огторгуйн соматик","Ховс Эко","Шидийн сургалтууд","Оддын бясалгал","Бусад сургалтууд"].map(x=>`<li${x=="Бөө гэгээн тархитан"?' class="new"':""}>${x}</li>`).join("")}</ul>`}
 ];
 const SLOTS=["10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+const fmt=n=>n.slice(0,4)+" "+n.slice(4);
 const ico={ph:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
  pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'};
-const fmt=n=>n.slice(0,4)+" "+n.slice(4);
 
-// stats & cats
-const phones=new Set(Object.values(B).flatMap(b=>b.ph));
-$("cats").innerHTML=CATS.map(([k,l],i)=>`<button type="button" data-c="${k}" aria-pressed="${i==0}">${l}</button>`).join("");
+// overview cards
+$("cards").innerHTML=S.map(s=>`<a class="card" href="#${s.id}"><img src="img/${s.imgs[0][0]}.jpg" alt="" loading="lazy"><div><h3>${s.short}</h3><span>${esc(B[s.br].name)}</span></div></a>`).join("");
 
-// cards
-$("list").innerHTML=S.map(s=>{const b=B[s.br],[x1,y1,x2,y2]=s.btn;return `<article class="svc" id="${s.id}" data-cat="${s.cat}">
- <div class="pst"><img src="img/${s.p}.jpg" width="1080" height="1350" alt="${esc(s.title)}" ${s.p=="p1"?"":'loading="lazy"'} decoding="async">
- <button type="button" class="hot" data-book="${s.id}" aria-label="${s.cta||"Цаг авах"}: ${esc(s.title)}" style="left:${x1/10.8}%;top:${y1/13.5}%;width:${(x2-x1)/10.8}%;height:${(y2-y1)/13.5}%"></button></div>
- <div class="act"><button class="dk" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn gh" href="tel:${b.ph[0]}">Залгах ${fmt(b.ph[0])}</a><a class="btn gh" href="${fb(s.id)}" target="_blank" rel="noopener">Facebook</a></div>
-</article>`}).join("");
+// sections
+const gal=s=>{const n=s.imgs.length,span=n>1?(6%(n-1)==0?6/(n-1):3):6;
+ return `<div class="gal">${s.imgs.map(([f,c])=>`<button type="button" data-lb="img/${f}.jpg" style="--s:${span}"${n==2?' class="w"':""} aria-label="Зураг томруулах"><img src="img/${f}.jpg" alt="${esc(c||s.title)}" loading="lazy" decoding="async">${c?`<figcaption>${esc(c)}</figcaption>`:""}</button>`).join("")}</div>`};
+$("sections").innerHTML=S.map((s,i)=>{const b=B[s.br];
+ const info=`<div>${s.logo?`<div class="badge"><img src="img/${s.logo[0]}.jpg" alt=""><span>${s.logo[1]}</span></div>`:""}<span class="kick">${s.kick||b.name}</span><h2>${s.title}</h2>${s.body}
+  <div class="ct"><div>${ico.ph}<span>${b.ph.map(p=>`<a href="tel:${p}">${fmt(p)}</a>`).join(", ")}</span></div><div>${ico.pin}<span>${esc(b.addr)}${s.kick?", "+esc(b.name):""}</span></div></div>
+  <div class="act"><button class="${s.bg?"b-gold":"b-plum"}" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a><a class="btn b-line" href="${fb(s.id)}" target="_blank" rel="noopener">Facebook</a></div></div>`;
+ if(s.wide)return `<section class="band ${s.bg}" id="${s.id}"><div class="wrap"><div class="svc">${info}<div><button type="button" class="cimg" data-lb="img/${s.imgs[0][0]}.jpg" aria-label="Зураг томруулах"><img src="img/${s.imgs[0][0]}.jpg" alt="Сургалтуудын зурагт хуудас" loading="lazy"></button></div></div></div></section>`;
+ return `<section class="band ${s.bg}" id="${s.id}"><div class="wrap"><div class="svc${i%2?" rev":""}">${gal(s)}${info}</div></div></section>`}).join("");
 
-$("branches").innerHTML=Object.entries(B).filter(([k])=>k!="tuvS").map(([k,b])=>`<div><h3>${esc(b.name)}</h3><p>${esc(b.addr)}</p><p>${b.ph.map(fmt).join(", ")}</p></div>`).join("");
+$("branches").innerHTML=Object.entries(B).filter(([k])=>k!="tuvS").map(([k,b])=>`<div><h3>${esc(b.name)}</h3><p>${esc(b.addr)}</p><p>${b.ph.map(p=>`<a href="tel:${p}">${fmt(p)}</a>`).join(", ")}</p></div>`).join("");
 
-$("cats").addEventListener("click",e=>{const c=e.target.closest("button");if(!c)return;
- for(const x of $("cats").children)x.setAttribute("aria-pressed",x==c);
- for(const a of document.querySelectorAll(".svc"))a.hidden=!(c.dataset.c=="all"||a.dataset.cat==c.dataset.c);});
+// lightbox
+const lb=$("lb");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-lb]");if(!t)return;$("lbi").src=t.dataset.lb;$("lbi").alt=t.querySelector("img")?.alt||"";lb.showModal()});
+$("lbx").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{if(e.target==lb)lb.close()});
 
 // booking
 const dlg=$("dlg"),f=$("f");
-$("svc").innerHTML=S.map(s=>`<option value="${s.id}">${esc(s.title)}</option>`).join("");
-const today=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-$("dt1").min=iso(today);
+$("svc").innerHTML=S.map(s=>`<option value="${s.id}">${esc(s.short)} — ${esc(B[s.br].name)}</option>`).join("");
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+$("dt1").min=iso(new Date());
 $("slots").innerHTML=SLOTS.map(t=>`<button type="button" aria-pressed="false" data-t="${t}">${t}</button>`).join("");
 const pick=t=>{$("tm").value=t;for(const b of $("slots").children)b.setAttribute("aria-pressed",b.dataset.t==t)};
 $("slots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.t)});
@@ -200,22 +360,19 @@ const sync=()=>{const s=S.find(x=>x.id==$("svc").value),b=B[s.br];$("dt").textCo
 $("svc").addEventListener("change",sync);
 const open=id=>{if(id)$("svc").value=id;sync();f.hidden=false;$("done").hidden=true;$("er").textContent="";
  if(!$("dt1").value){const t=new Date();t.setDate(t.getDate()+1);$("dt1").value=iso(t)}
- dlg.showModal();};
+ dlg.showModal()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-book]");if(b)open(b.dataset.book)});
 $("x").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target==dlg)dlg.close()});
-
 f.addEventListener("submit",e=>{e.preventDefault();
  const nm=$("nm").value.trim(),ph=$("ph").value.replace(/\D/g,""),d=$("dt1").value,t=$("tm").value;
  const miss=[!nm&&"нэр",ph.length<8&&"8 оронтой утасны дугаар",!d&&"өдөр",!t&&"цаг"].filter(Boolean);
  if(miss.length){$("er").textContent="Дутуу: "+miss.join(", ");return}
- const s=S.find(x=>x.id==$("svc").value),b=B[s.br];
- const [y,m,dd]=d.split("-");
- const txt=`Сайн байна уу! ${s.cta=="Бүртгүүлэх"?"Бүртгүүлэх":"Цаг авах"} хүсэлтэй байна.\nҮйлчилгээ: ${s.title}\nӨргөө: ${b.name}\nӨдөр: ${y}.${m}.${dd}, ${t}\nНэр: ${nm}\nУтас: ${ph}${$("nt").value.trim()?"\nТайлбар: "+$("nt").value.trim():""}`;
+ const s=S.find(x=>x.id==$("svc").value),b=B[s.br],[y,m,dd]=d.split("-");
+ const txt=`Сайн байна уу! ${s.cta||"Цаг авах"} хүсэлтэй байна.\nҮйлчилгээ: ${s.short}\nӨргөө: ${b.name}\nӨдөр: ${y}.${m}.${dd}, ${t}\nНэр: ${nm}\nУтас: ${ph}${$("nt").value.trim()?"\nТайлбар: "+$("nt").value.trim():""}`;
  $("msg").textContent=txt;
- $("dact").innerHTML=b.ph.map(p=>`<a class="btn dk" href="tel:${p}">Залгах ${fmt(p)}</a>`).join("")+`<a class="btn gh" href="sms:${b.ph[0]}?body=${encodeURIComponent(txt)}">SMS илгээх</a>`+`<button class="gh" type="button" id="copy">Мессеж хуулах</button><a class="btn dk" href="${fb(s.id)}" target="_blank" rel="noopener">Messenger-ээр бичих</a>`;
- $("cp").textContent="";
- f.hidden=true;$("done").hidden=false;
+ $("dact").innerHTML=`<button class="b-plum" type="button" id="copy">Мессеж хуулах</button><a class="btn b-gold" href="${fb(s.id)}" target="_blank" rel="noopener">Messenger-ээр бичих</a>`+b.ph.map(p=>`<a class="btn b-line" style="color:var(--plum)" href="tel:${p}">Залгах ${fmt(p)}</a>`).join("")+`<a class="btn b-line" style="color:var(--plum)" href="sms:${b.ph[0]}?body=${encodeURIComponent(txt)}">SMS илгээх</a>`;
+ $("cp").textContent="";f.hidden=true;$("done").hidden=false;
  try{localStorage.setItem("hh-last",JSON.stringify({nm,ph:$("ph").value}))}catch(_){}
 });
 $("dact").addEventListener("click",async e=>{if(e.target.id!="copy")return;
