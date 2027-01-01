@@ -1,1 +1,5 @@
-# khukh-tormos
+# Хөх төрмөс — үйлчилгээний каталог
+
+Вэбсайт: https://haliun13.github.io/khukh-tormos/
+
+Постерын зургууд `img/` хавтаст, үйлчилгээ, утас, Facebook холбоосууд `index.html` доторх `B`, `FB`, `S` хэсэгт байна.
