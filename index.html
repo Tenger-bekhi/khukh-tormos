@@ -232,8 +232,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),l
 const FB={takh:"https://www.facebook.com/share/1AG2n1ihkE/",tarkhi:"https://www.facebook.com/share/1E2N1yAByU/",_:"https://www.facebook.com/share/1BoUHvUw32/"};
 const fb=id=>FB[id]||FB._;
 // Карт дээрх "Facebook" товч (хүсэлт бэлдэх цонхны Messenger холбоос дээрх FB-г ашиглана)
-const PAGE={anag:"https://www.facebook.com/share/1Fwwt86pnR/",_:"https://www.facebook.com/share/1BTQRDzd7b/"};
-const page=id=>PAGE[id]||PAGE._;
+const PAGE="https://www.facebook.com/share/1BTQRDzd7b/",ANAG_FB="https://www.facebook.com/share/1Fwwt86pnR/";
 const B={
  tuv:{name:"Хөх төрмөс Төв өргөө",addr:"Тэнгис кино театрын өмнөх KFC баруун талд",ph:["94777988","99897482"]},
  tuvS:{name:"Хөх төрмөс Төв өргөө",addr:"Тэнгис кино театрын өмнөх KFC баруун талд",ph:["94777988","99991355"]},
@@ -300,7 +299,7 @@ const gal=s=>{const n=s.imgs.length,span=n>1?(6%(n-1)==0?6/(n-1):3):6;
 $("sections").innerHTML=S.map((s,i)=>{const b=B[s.br];
  const info=`<div>${s.logo?`<div class="badge"><img src="img/${s.logo[0]}.jpg" alt=""><span>${s.logo[1]}</span></div>`:""}<span class="kick">${s.kick||b.name}</span><h2>${s.title}</h2>${s.body}
   <div class="ct"><div>${ico.ph}<span>${b.ph.map(p=>`<a href="tel:${p}">${fmt(p)}</a>`).join(", ")}</span></div><div>${ico.pin}<span>${esc(b.addr)}${s.kick?", "+esc(b.name):""}</span></div></div>
-  <div class="act"><button class="${s.bg?"b-gold":"b-plum"}" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a><a class="btn b-line" href="${page(s.id)}" target="_blank" rel="noopener">Facebook</a></div></div>`;
+  <div class="act"><button class="${s.bg?"b-gold":"b-plum"}" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a><a class="btn b-line" href="${PAGE}" target="_blank" rel="noopener">Facebook</a>${s.id=="anag"?`<a class="btn b-line" href="${ANAG_FB}" target="_blank" rel="noopener">Анагаахуйн өргөөний Facebook</a>`:""}</div></div>`;
  if(s.wide)return `<section class="band ${s.bg}" id="${s.id}"><div class="wrap"><div class="svc">${info}<div><button type="button" class="cimg" data-lb="img/${s.imgs[0][0]}.jpg" aria-label="Зураг томруулах"><img src="img/${s.imgs[0][0]}.jpg" alt="Сургалтуудын зурагт хуудас" loading="lazy"></button></div></div></div></section>`;
  return `<section class="band ${s.bg}" id="${s.id}"><div class="wrap"><div class="svc${i%2?" rev":""}">${gal(s)}${info}</div></div></section>`}).join("");
 
