@@ -255,6 +255,34 @@ header.solid .bar{background:rgba(14,13,18,.8)}
 .cimg img{transition:transform 1s}
 .cimg:hover img{transform:scale(1.03)}
 
+.rcol{display:grid;gap:14px}
+.newc{position:relative;border-radius:26px;padding:clamp(18px,2.2vw,26px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff}
+.nbadge{position:absolute;top:-12px;left:22px;font:600 12px/1 var(--sans);padding:7px 12px;border-radius:999px;background:var(--grad);color:var(--ink)}
+.ng{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start;margin-top:6px}
+.np{padding:0;min-height:0;border-radius:16px;overflow:hidden;background:transparent;cursor:zoom-in;display:block;aspect-ratio:4/5;white-space:normal}
+.np img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.np:hover img{transform:scale(1.04)}
+.newc h3{font-size:clamp(22px,2vw,28px)}
+.nsub{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px}
+.nl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;font-size:14px;line-height:1.4}
+.nl li{position:relative;padding-left:26px}
+.nl li::before{content:"";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;background:var(--grad)}
+.nl li::after{content:"";position:absolute;left:5.5px;top:4.5px;width:4px;height:7px;border:solid var(--ink);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.nt{font-size:12px;color:rgba(255,255,255,.55);margin-top:14px}
+.nmeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.nmeta div{border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.06)}
+.nmeta b{display:block;font:700 18px/1.1 var(--disp);letter-spacing:-.02em}
+.nmeta div:first-child b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nmeta span{font-size:12px;color:rgba(255,255,255,.6)}
+.nct{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,.75);margin-top:14px}
+.nct svg{flex:none;width:30px;height:30px;padding:7px;border-radius:50%;background:rgba(255,255,255,.1);fill:#fff}
+.nct a{color:#fff;font-weight:600;text-decoration:none}
+.newc .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.newc .b-line{color:#fff}
+.newc .btn .pl{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);margin-left:-10px}
+.newc .btn .pl svg{width:12px;height:12px;fill:#fff;margin-left:1px}
+@media(max-width:480px){.ng{grid-template-columns:1fr}.np{aspect-ratio:auto}.np img{height:auto}}
+
 /* footer */
 footer{background:var(--dark);color:rgba(255,255,255,.7);padding-block:clamp(24px,4vw,48px) calc(28px + env(safe-area-inset-bottom));border-radius:clamp(28px,4vw,48px) clamp(28px,4vw,48px) 0 0;overflow:hidden;position:relative}
 .fcta{position:relative;border-radius:clamp(26px,3vw,38px);padding:clamp(28px,5vw,64px);background:var(--grad);color:var(--ink);display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;overflow:hidden}
@@ -402,6 +430,7 @@ const B={
  tsonj:{name:"Цонжин болдог дахь Хөх төрмөсийн хээрийн өргөө",addr:"Цонжин болдог",ph:["88342549","88835455"]},
  tarkhi:{name:"Тархи хөгжлийн Хүн үр төв",addr:"Эрдэнийн төгөл хотхон, 12-р байр",ph:["99036575","86555030"]}
 };
+const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg>';
 const L=(a,c)=>`<ul class="${c||"blist"}">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const S=[
  {id:"suns",nav:"Сүнс, хүрд",feat:1,title:"Сүнс, хүрд, далд ухамсрын оношилгоо, засал",br:"tuv",
@@ -443,7 +472,7 @@ const S=[
   imgs:[["courses",""]],
   body:`${L(["Эртний их мэргэдийн ухааныг өртөөлөн буулгасан 16 боть судар хэвлэгдэн, уншигчдын хүртээл болсон билээ.","Шинжлэх ухааны мэдлэгийг Монгол өвгөдийн ухаан, өв соёлтой хамтруулан тайлж таниулах олон төрлийн сургалт, заслууд явуулж байна."],"olist")}
    <h4>Үүнд:</h4>
-   <ul class="courses">${["Чингис хааны 13 алтан зөн","Огторгуйн алтан зурхай","Күэн боловсрол","Улаачийн мэдвэл зохихуй","Тэнгэрийн иэгү домч","Бөө гэгээн тархитан","Сүнс, сэтгэл засал","Зөнгийн сургалт",["Дом ба домын амь","https://www.facebook.com/share/v/1Dgsz8tgvJ/?mibextid=wwXIfr"],"Хувь заяаны мэргэч, мутра мэргэ","Оршихуйн алтан олом","Сүнсний онол","Квант толь, толин шид","АмьСүүУсҮсГал ба Амьсгал","Эсээ хайрлая, эсийн тухай","ДомЧинЧу","Өөрийгөө сэргээн програмчлах","Огторгуйн соматик","Ховс Эко","Шидийн сургалтууд","Оддын бясалгал","Бусад сургалтууд"].map(x=>Array.isArray(x)?`<li class="lnk"><a href="${x[1]}" target="_blank" rel="noopener" aria-label="${x[0]} — бичлэг үзэх (Facebook)"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4C8.9 4.3 8 4.8 8 5.6z"/></svg></span>${x[0]}<span class="vt">Бичлэг</span></a></li>`:`<li>${x}</li>`).join("")}</ul>`}
+   <ul class="courses">${[["Чингис хааны 13 алтан зөн","https://www.facebook.com/share/r/1Fprkue81E/?mibextid=wwXIfr"],"Огторгуйн алтан зурхай","Күэн боловсрол","Улаачийн мэдвэл зохихуй","Тэнгэрийн иэгү домч","Бөө гэгээн тархитан","Сүнс, сэтгэл засал","Зөнгийн сургалт",["Дом ба домын амь","https://www.facebook.com/share/v/1Dgsz8tgvJ/?mibextid=wwXIfr"],"Хувь заяаны мэргэч, мутра мэргэ","Оршихуйн алтан олом","Сүнсний онол","Квант толь, толин шид","АмьСүүУсҮсГал ба Амьсгал","Эсээ хайрлая, эсийн тухай","ДомЧинЧу","Өөрийгөө сэргээн програмчлах","Огторгуйн соматик","Ховс Эко","Шидийн сургалтууд","Оддын бясалгал",["Босоо Монгол бичиг","https://www.facebook.com/share/v/1Kd1nZHJSA/?mibextid=wwXIfr"],"Бусад сургалтууд"].map(x=>Array.isArray(x)?`<li class="lnk"><a href="${x[1]}" target="_blank" rel="noopener" aria-label="${x[0]} — бичлэг үзэх (Facebook)"><span class="pl" aria-hidden="true">${PLAY}</span>${x[0]}<span class="vt">Бичлэг</span></a></li>`:`<li>${x}</li>`).join("")}</ul>`}
 ];
 const SLOTS=["10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -489,7 +518,17 @@ $("sections").innerHTML=S.map((s,i)=>{const b=B[s.br];
     <div class="act"><button class="b-gold" type="button" data-book="${s.id}">Цаг авах <span class="arrow">→</span></button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a><a class="btn b-line" href="${PAGE}" target="_blank" rel="noopener">Facebook</a></div>
    </div>
   </div></div></div></section>`;
- const right=s.wide?`<div><button type="button" class="cimg" data-lb="img/${s.imgs[0][0]}.jpg" aria-label="Зураг томруулах"><img src="img/${s.imgs[0][0]}.jpg" alt="Сургалтуудын зурагт хуудас" loading="lazy"></button></div>`:gal(s);
+ const right=s.wide?`<div class="rcol"><button type="button" class="cimg" data-lb="img/${s.imgs[0][0]}.jpg" aria-label="Зураг томруулах"><img src="img/${s.imgs[0][0]}.jpg" alt="Сургалтуудын зурагт хуудас" loading="lazy"></button>
+  <div class="newc"><span class="nbadge">Шинэ сургалт</span><div class="ng">
+   <button type="button" class="np" data-lb="img/bosoo.jpg" aria-label="Зурагт хуудас томруулах"><img src="img/bosoo.jpg" alt="Босоо Монгол бичгийн сургалтын зарлал" loading="lazy" decoding="async"></button>
+   <div><h3>Босоо Монгол бичиг</h3><p class="nsub">Нүүдлийн соёлоор жамд бадрахуй</p>
+    <ul class="nl"><li>Тархины үйл ажиллагаа идэвхижнэ</li><li>Зөн сэрнэ, сэрэхүйг хөглөдөг</li><li>Монгол өв соёлоо дээдлэх сэтгэхүй хөгжинө</li></ul>
+    <p class="nt">Багш: Н.Пүрэвзагд, Монгол хэл бичиг судлаач, өв тээгч</p>
+   </div></div>
+   <div class="nmeta"><div><b>350,000₮</b><span>сард 8 оролт</span></div><div><b>Танхим, цахим</b><span>хэлбэрээр</span></div></div>
+   <p class="nct">${ico.ph}<span><a href="tel:91421313">9142 1313</a>, <a href="tel:88108493">8810 8493</a><br>Эрдэнийн төгөл хотхон, Тархи хөгжлийн Хүн төв</span></p>
+   <div class="act"><a class="btn b-gold" href="https://www.facebook.com/share/v/1Kd1nZHJSA/?mibextid=wwXIfr" target="_blank" rel="noopener"><span class="pl" aria-hidden="true">${PLAY}</span>Бичлэг үзэх</a><a class="btn b-line" href="tel:91421313">Залгах</a></div>
+  </div></div>`:gal(s);
  return `<section class="sec ${s.bg}" id="${s.id}"><div class="wrap"><div class="panel rv"><div class="svc${!s.wide&&i%2?" rev":""}">${s.wide?info+right:right+info}</div></div></div></section>`}).join("");
 
 $("branches").innerHTML=Object.entries(B).filter(([k])=>k!="tuvS").map(([k,b],i)=>`<div class="rv" style="--d:${i*.06}s"><h3>${esc(b.name)}</h3><p>${esc(b.addr)}</p><p>${phs(b)}</p></div>`).join("");
