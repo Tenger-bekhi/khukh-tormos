@@ -18,7 +18,7 @@
 <style>
 :root{--night:#1a1113;--plum:#5a3f41;--plum2:#3d2a2c;--rose:#d9b2b0;--gold:#d2a54c;--paper:#f8f4f1;--ink:#2a1d1f;--mute:#6f5d5e;--line:#e7dcd8;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:116px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Open Sans",Arial,sans-serif;overflow-x:hidden}
 h1,h2,h3,h4{font-family:Montserrat,Arial,sans-serif;line-height:1.1;margin:0;font-weight:600}
 p{margin:0}
@@ -46,15 +46,15 @@ header nav::-webkit-scrollbar{display:none}
 header nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;color:#e9d9d7}
 header nav a:hover{background:rgba(255,255,255,.1)}
 header .cta{min-height:42px;padding:10px 18px;font-size:15px;flex:none}
-@media(max-width:980px){header nav{display:none}header .cta{margin-left:auto}}
+@media(max-width:980px){header .wrap{flex-wrap:wrap;gap:0 12px}header .cta{margin-left:auto}header nav{order:3;width:100%;margin:0 -8px;padding-bottom:8px}}
 
 /* hero */
-.hero{position:relative;min-height:min(100vh,900px);display:flex;align-items:flex-end;color:#fff;background:#120b0c url(img/intro.jpg) center/cover no-repeat;padding-top:120px}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,11,12,.35) 0%,rgba(18,11,12,.15) 35%,rgba(26,17,19,.92) 88%,var(--night) 100%)}
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;background:#120b0c url(img/intro.jpg) center/cover no-repeat;padding-top:150px}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,11,12,.3) 0%,rgba(18,11,12,.35) 30%,rgba(26,17,19,.9) 75%,var(--night) 100%)}
 .hero .wrap{position:relative;padding-bottom:clamp(40px,6vw,72px);width:100%}
 .hero .mark{width:clamp(72px,9vw,110px);margin-bottom:22px;filter:drop-shadow(0 4px 24px rgba(0,0,0,.5))}
 .hero h1{font-size:clamp(40px,7.5vw,84px);font-weight:700;letter-spacing:-.01em;max-width:12ch}
-.hero p{font-size:clamp(17px,1.6vw,20px);max-width:56ch;margin-top:18px;color:#f1e3e1}
+.hero p{font-size:clamp(16px,1.5vw,19px);max-width:64ch;margin-top:16px;color:#f1e3e1;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .hero .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:clamp(40px,6vw,64px);background:rgba(255,255,255,.14);border-radius:18px;overflow:hidden}
 .stats div{background:rgba(26,17,19,.75);padding:20px 22px}
@@ -182,56 +182,16 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),l
 
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo-white.png" alt="">Тэнгэр Бэхи Өргөө</a>
-  <nav aria-label="Цэс"><a href="#about">Бидний тухай</a><a href="#suns">Сүнс</a><a href="#tenger">Тэнгэр</a><a href="#anag">Анагаахуй</a><a href="#takh">Тахилга</a><a href="#amralt">Сувилал</a><a href="#tarkhi">Хүүхэд</a><a href="#surgalt">Сургалт</a></nav>
+  <nav aria-label="Цэс"><a href="#suns">Сүнс</a><a href="#tenger">Тэнгэр</a><a href="#anag">Анагаахуй</a><a href="#takh">Тахилга</a><a href="#amralt">Сувилал</a><a href="#tarkhi">Хүүхэд</a><a href="#surgalt">Сургалт</a></nav>
   <button class="b-gold cta" type="button" data-book="">Цаг авах</button>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
   <img class="mark" src="img/logo-white.png" alt="Тэнгэр Бэхи Өргөөний тэмдэг">
   <h1>Тэнгэр Бэхи Өргөө</h1>
-  <p>Монголчуудын язгуур өв соёл, уламжлалт зан заншил, эртний эрдэм мэдлэгийг түгээн дэлгэрүүлэх зорилгоор 2014 онд байгуулагдсан.</p>
-  <div class="act"><a class="btn b-gold" href="#services">Үйлчилгээ үзэх</a><button class="b-line" type="button" data-book="">Цаг авах</button></div>
-  <div class="stats">
-    <div><b>2014</b><span>онд байгуулагдсан</span></div>
-    <div><b>10</b><span>дахь жилдээ</span></div>
-    <div><b>100+</b><span>үндсэн гишүүд</span></div>
-    <div><b>1300</b><span>орчим дэмжигч гишүүд</span></div>
-    <div><b>16</b><span>боть судар хэвлэгдсэн</span></div>
-  </div>
-</div></section>
-
-<section class="band" id="about"><div class="wrap">
-  <div class="about">
-    <div class="txt">
-      <span class="kick">Бидний тухай</span>
-      <h2>10 дахь жилдээ олон чиглэлд өргөжин ажиллаж байна</h2>
-      <p>Манай байгууллага нь 2014 онд Монголчуудын язгуур өв соёл, уламжлалт зан заншил, эртний эрдэм мэдлэгийг түгээн дэлгэрүүлэх зорилгоор байгуулагдаж, 10 дахь жилдээ үйл ажиллагаагаа олон чиглэлд өргөжүүлэн ажиллаж байна.</p>
-      <p>Манай бүлд хэлтэй, хэлгүй улаач, бөө гэгээн тархитан, бясалгагч, оюун бодлын хүчтэн, шидийн тамгатан үйл дамнэгч зэрэг далд ертөнц Тэнгэр оршихуйтай холбогддог Өвгүд, дээдэстэйгээ харьцдаг олон сайхан Тэнгэр заяат хүмүүс байдаг. Нийт 100 гаруй үндсэн гишүүдтэй, 1300 орчим дэмжигч гишүүдтэй.</p>
-      <p>Үндсэн үйл ажиллагаа нь судар бүтээл туурвих, сургалтууд зохион байгуулж байсан ч жилээс жилд өргөжин тэлсээр байна.</p>
-    </div>
-    <div class="panel">
-      <span class="kick">Хөх төрмөс Төв өргөө</span>
-      <h3>Үйл ажиллагаа</h3>
-      <ul class="olist">
-        <li>Сүнсний ерөнхий оношилгоо, ховс засал</li>
-        <li>Удмын болон тэнгэрийн оношилгоо</li>
-        <li>Тайлбар, зөвлөгөө, танилцуулга</li>
-        <li>Гаднын биетийн оношилгоо, тусгай засал</li>
-        <li>Удмыг өргөх тахилга заслууд
-          <ul><li>Галын, лусын, хурмастын, шим мандлын, савдгийн, хасын эзэд, өвгөдийн тахилгууд</li><li>Тэнгэрийн үйл, тахилгууд</li></ul></li>
-        <li>Тэнгэрийн заслууд, өршөөлд хамруулах, хань ижий, үр хүүхдийн заяа дуудах, хувь тавиланг өргөх засал, сургалтууд</li>
-        <li>Жамыг таниулах, ард түмнийг гэгээрүүлэх сургалт, тахилга, зан үйлүүд
-          <ul><li>Монгол ёс заншлын хорио цээрүүдийг таниулах, сургах</li><li>Сүнс болон бие хүний хөгжлийн сургалтууд</li></ul></li>
-      </ul>
-    </div>
-  </div>
-  <div class="quote"><img src="img/logo-white.png" alt=""><p>Хүний далд ухамсар, сүнс, хурд, удмын болон оршихуйн эзэд, тэнгэрийн оношилгоо, зөвлөгөөг байнга өгч, засал, тахилга, зан үйлүүдийг хийдэг.</p></div>
-</div></section>
-
-<section class="band dark over" id="services"><div class="wrap">
-  <span class="kick">Үйлчилгээ</span>
-  <h2>Оношилгооноос сувилал, сургалт хүртэл</h2>
-  <div class="cards" id="cards"></div>
+  <p>Манай байгууллага нь 2014 онд Монголчуудын язгуур өв соёл, уламжлалт зан заншил, эртний эрдэм мэдлэгийг түгээн дэлгэрүүлэх зорилгоор байгуулагдаж, 10 дахь жилдээ үйл ажиллагаагаа олон чиглэлд өргөжүүлэн ажиллаж байна.</p>
+  <p>Манай бүлд хэлтэй, хэлгүй улаач, бөө гэгээн тархитан, бясалгагч, оюун бодлын хүчтэн, шидийн тамгатан үйл дамнэгч зэрэг далд ертөнц Тэнгэр оршихуйтай холбогддог Өвгүд, дээдэстэйгээ харьцдаг олон сайхан Тэнгэр заяат хүмүүс байдаг. Нийт 100 гаруй үндсэн гишүүдтэй, 1300 орчим дэмжигч гишүүдтэй. Үндсэн үйл ажиллагаа нь судар бүтээл туурвих, сургалтууд зохион байгуулж байсан ч жилээс жилд өргөжин тэлсээр байна.</p>
+  <div class="act"><a class="btn b-gold" href="#suns">Үйлчилгээ үзэх</a><button class="b-line" type="button" data-book="">Цаг авах</button></div>
 </div></section>
 
 <div id="sections"></div>
@@ -327,8 +287,6 @@ const fmt=n=>n.slice(0,4)+" "+n.slice(4);
 const ico={ph:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
  pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'};
 
-// overview cards
-$("cards").innerHTML=S.map(s=>`<a class="card" href="#${s.id}"><img src="img/${s.imgs[0][0]}.jpg" alt="" loading="lazy"><div><h3>${s.short}</h3><span>${esc(B[s.br].name)}</span></div></a>`).join("");
 
 // sections
 const gal=s=>{const n=s.imgs.length,span=n>1?(6%(n-1)==0?6/(n-1):3):6;
