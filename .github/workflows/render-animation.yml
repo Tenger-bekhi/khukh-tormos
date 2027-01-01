@@ -1,0 +1,33 @@
+name: Хөдөлгөөнт бичлэг үүсгэх
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "animation/render.py"
+      - "animation/src/**"
+      - ".github/workflows/render-animation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          pip install numpy opencv-python-headless scipy pillow
+      - name: Render reel (1080x1920)
+        run: python3 animation/render.py --stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narny-ugaalga-reel
+          path: animation/out/
