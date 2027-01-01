@@ -144,6 +144,10 @@ header .wrap{flex-wrap:wrap;gap:0 12px}header .cta{margin-left:auto}header nav{o
 .courses li.new{font-weight:600;color:var(--gold)}
 .cimg{margin-top:32px;border-radius:20px;overflow:hidden;padding:0;min-height:0;width:100%;display:block;background:transparent}
 
+.socs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font-size:15px}
+.soc:hover{background:rgba(255,255,255,.18)}
+.soc svg{width:22px;height:22px;fill:currentColor}
 /* footer */
 footer{background:var(--night);color:#d9c7c5;padding-block:56px calc(40px + env(safe-area-inset-bottom))}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px}
@@ -193,6 +197,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),l
   <p>Манай байгууллага нь 2014 онд Монголчуудын язгуур өв соёл, уламжлалт зан заншил, эртний эрдэм мэдлэгийг түгээн дэлгэрүүлэх зорилгоор байгуулагдаж, 10 дахь жилдээ үйл ажиллагаагаа олон чиглэлд өргөжүүлэн ажиллаж байна.</p>
   <p>Манай бүлд хэцтэй, хэцгүй улаач, бөө гэгээн тархитан, бясалгагч, оюун бодлын хүчтэн, шидийн тамгатан үйл дамнэгч зэрэг далд ертөнц Тэнгэр оршихуйтай холбогддог Өвгүд, дээдэстэйгээ харьцдаг олон сайхан Тэнгэр заяат хүмүүс байдаг. Нийт 100 гаруй үндсэн гишүүдтэй, 1300 орчим дэмжигч гишүүдтэй.</p>
   <div class="act"><a class="btn b-gold" href="#suns">Үйлчилгээ үзэх</a><button class="b-line" type="button" data-book="">Цаг авах</button></div>
+  <div class="socs" id="soc1"></div>
 </div></section>
 
 <div id="sections"></div>
@@ -200,6 +205,8 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),l
 <footer><div class="wrap">
   <div class="logos"><img src="img/logo-white.png" alt="Тэнгэр Бэхи Өргөө" style="height:48px"><img src="img/anag-logo.jpg" alt="Хайхэм Анагаахуйн өргөө"><img src="img/kids-logo.jpg" alt="Хүн төв"></div>
   <div class="fgrid" id="branches"></div>
+  <h3 style="margin-top:36px">Бидэнтэй нэгдээрэй</h3>
+  <div class="socs" id="soc2"></div>
   <p class="copy">© Тэнгэр Бэхи Өргөө · Хөх төрмөс</p>
 </div></footer>
 
@@ -233,6 +240,10 @@ const FB={takh:"https://www.facebook.com/share/1AG2n1ihkE/",tarkhi:"https://www.
 const fb=id=>FB[id]||FB._;
 // Карт дээрх "Facebook" товч (хүсэлт бэлдэх цонхны Messenger холбоос дээрх FB-г ашиглана)
 const PAGE="https://www.facebook.com/share/1BTQRDzd7b/",ANAG_FB="https://www.facebook.com/share/1Fwwt86pnR/";
+const SOC=[["fb",PAGE,"Facebook"],["ig","https://www.instagram.com/tengerbekhi","Instagram"],["fb","https://www.facebook.com/share/1DCYyrq5TN/","Facebook (for international visitors)"]];
+const SI={fb:'<svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8.2c-.1-1.6-.4-3-1.6-4.2S17.4 2.3 15.8 2.2C14.2 2.1 9.8 2.1 8.2 2.2 6.6 2.3 5.2 2.6 4 3.8S2.3 6.6 2.2 8.2c-.1 1.6-.1 6 0 7.6.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6 .1 7.6 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6 .5-7.6zM19.8 18a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-6.1.4s-4.9.1-6.1-.4A3 3 0 0 1 4.2 18c-.5-1.2-.4-4-.4-6.1s-.1-4.9.4-6.1A3 3 0 0 1 5.9 4.2C7.1 3.7 9.9 3.8 12 3.8s4.9-.1 6.1.4A3 3 0 0 1 19.8 6c.5 1.2.4 4 .4 6.1s.1 4.8-.4 6z"/></svg>'};
+const soc=()=>SOC.map(([k,u,l])=>`<a class="soc" href="${u}" target="_blank" rel="noopener">${SI[k]}<span>${l}</span></a>`).join("");
 const B={
  tuv:{name:"Хөх төрмөс Төв өргөө",addr:"Тэнгис кино театрын өмнөх KFC баруун талд",ph:["94777988","99897482"]},
  tuvS:{name:"Хөх төрмөс Төв өргөө",addr:"Тэнгис кино театрын өмнөх KFC баруун талд",ph:["94777988","99991355"]},
@@ -291,6 +302,7 @@ const ico={ph:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6
  pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'};
 
 
+$("soc1").innerHTML=$("soc2").innerHTML=soc();
 // nav
 $("nav").innerHTML=S.map(s=>`<a href="#${s.id}">${s.title}</a>`).join("");
 // sections
@@ -299,7 +311,7 @@ const gal=s=>{const n=s.imgs.length,span=n>1?(6%(n-1)==0?6/(n-1):3):6;
 $("sections").innerHTML=S.map((s,i)=>{const b=B[s.br];
  const info=`<div>${s.logo?`<div class="badge"><img src="img/${s.logo[0]}.jpg" alt=""><span>${s.logo[1]}</span></div>`:""}<span class="kick">${s.kick||b.name}</span><h2>${s.title}</h2>${s.body}
   <div class="ct"><div>${ico.ph}<span>${b.ph.map(p=>`<a href="tel:${p}">${fmt(p)}</a>`).join(", ")}</span></div><div>${ico.pin}<span>${esc(b.addr)}${s.kick?", "+esc(b.name):""}</span></div></div>
-  <div class="act"><button class="${s.bg?"b-gold":"b-plum"}" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a><a class="btn b-line" href="${PAGE}" target="_blank" rel="noopener">Facebook</a>${s.id=="anag"?`<a class="btn b-line" href="${ANAG_FB}" target="_blank" rel="noopener">Анагаахуйн өргөөний Facebook</a>`:""}</div></div>`;
+  <div class="act"><button class="${s.bg?"b-gold":"b-plum"}" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a><a class="btn b-line" href="${s.id=="anag"?ANAG_FB:PAGE}" target="_blank" rel="noopener">Facebook</a></div></div>`;
  if(s.wide)return `<section class="band ${s.bg}" id="${s.id}"><div class="wrap"><div class="svc">${info}<div><button type="button" class="cimg" data-lb="img/${s.imgs[0][0]}.jpg" aria-label="Зураг томруулах"><img src="img/${s.imgs[0][0]}.jpg" alt="Сургалтуудын зурагт хуудас" loading="lazy"></button></div></div></div></section>`;
  return `<section class="band ${s.bg}" id="${s.id}"><div class="wrap"><div class="svc${i%2?" rev":""}">${gal(s)}${info}</div></div></section>`}).join("");
 
