@@ -106,14 +106,11 @@ header.solid .bar{background:rgba(14,13,18,.8)}
 /* about bento */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tile{background:var(--card);border-radius:var(--r);padding:clamp(22px,2.6vw,32px);border:1px solid var(--line);position:relative;overflow:hidden}
-.tile.q{grid-column:span 2;grid-row:span 2;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border:0}
-.tile.q p{font:500 clamp(19px,1.9vw,25px)/1.45 var(--disp);letter-spacing:-.02em}
-.tile.q::before{content:"";position:absolute;width:60%;aspect-ratio:1;right:-20%;top:-30%;border-radius:50%;background:var(--grad);filter:blur(70px);opacity:.45}
+.tile.q{grid-column:1/-1;background:var(--dark);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:28px;border:0}
+.tile.q{padding:clamp(26px,4.4vw,60px)}
+.tile.q p{font:500 clamp(20px,2.3vw,32px)/1.4 var(--disp);letter-spacing:-.025em;max-width:46ch}
+.tile.q::before{content:"";position:absolute;width:min(520px,70%);aspect-ratio:1;right:-12%;top:-55%;border-radius:50%;background:var(--grad);filter:blur(90px);opacity:.38}
 .tile.q>*{position:relative}
-.tile.n b{display:block;font:700 clamp(44px,5vw,68px)/1 var(--disp);letter-spacing:-.05em}
-.tile.n span{display:block;margin-top:10px;color:var(--mute);font-size:14px}
-.tile.n:nth-child(2) b,.tile.n:nth-child(5) b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.q{grid-row:auto}}
 
 .socs{display:flex;flex-wrap:wrap;gap:8px}
 .soc{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:14px;transition:background .2s}
@@ -366,10 +363,6 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),l
   <div class="sh"><h2 class="rv">Бидний тухай</h2></div>
   <div class="bento">
     <div class="tile q rv"><p>Манай бүлд хэцтэй, хэцгүй улаач, бөө гэгээн тархитан, бясалгагч, оюун бодлын хүчтэн, шидийн тамгатан үйл дамнэгч зэрэг далд ертөнц Тэнгэр оршихуйтай холбогддог Өвгүд, дээдэстэйгээ харьцдаг олон сайхан Тэнгэр заяат хүмүүс, Номтын тэнгэрийн багш, дэмч домч нар байдаг.</p><div class="socs" id="soc1"></div></div>
-    <div class="tile n rv" style="--d:.05s"><b>2014</b><span>оноос хойш үйл ажиллагаа явуулж байна</span></div>
-    <div class="tile n rv" style="--d:.1s"><b>100+</b><span>үндсэн гишүүд</span></div>
-    <div class="tile n rv" style="--d:.15s"><b>1300</b><span>орчим дэмжигч гишүүд</span></div>
-    <div class="tile n rv" style="--d:.2s"><b>4</b><span>өргөө, төв</span></div>
   </div>
   <p class="motto-xl rv">Монголын сэргэн мандлын төлөө <span class="gt">хамтдаа урагшилъя</span></p>
 </div></section>
