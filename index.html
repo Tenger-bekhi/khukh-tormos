@@ -222,7 +222,7 @@ header.solid .bar{background:rgba(14,13,18,.8)}
 /* special blocks */
 .poem{position:relative;margin:28px 0 4px;padding:6px 0 6px 30px;font:italic 400 clamp(19px,1.7vw,22px)/1.85 "Open Sans",var(--sans);letter-spacing:-.01em;color:#4a3a3c}
 @media(max-width:560px){.poem{font-size:17px;line-height:1.8;padding-left:22px}}
-.poem::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(180deg,#e0b458,#d2a54c 60%,#c8913f)}
+.poem::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(180deg,#ffc36b 0%,#ff7a59 50%,#b07bff 100%)}
 .dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
 .dates div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 12px}
 .dates b{display:block;font:700 26px/1 var(--disp);letter-spacing:-.04em}
@@ -236,6 +236,7 @@ header.solid .bar{background:rgba(14,13,18,.8)}
 .prog{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:p}
 .prog li{counter-increment:p;background:var(--bg);border-radius:999px;padding:7px 14px 7px 7px;font-size:14px;display:flex;align-items:center;gap:8px}
 .prog li::before{content:counter(p);min-width:26px;height:26px;border-radius:999px;background:var(--ink);color:#fff;font:600 11px/26px var(--disp);text-align:center}
+.motto-xl{margin:clamp(48px,7vw,96px) auto 0;max-width:20ch;text-align:center;font:700 clamp(34px,5.4vw,72px)/1.04 var(--disp);letter-spacing:-.045em;color:var(--ink)}
 .motto{margin-top:22px;font:700 clamp(22px,2.4vw,30px)/1.15 var(--disp);letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content;max-width:100%}
 .courses{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .courses li{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:14px;transition:background .2s}
@@ -334,6 +335,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),l
     <div class="tile n rv" style="--d:.15s"><b>1300</b><span>орчим дэмжигч гишүүд</span></div>
     <div class="tile n rv" style="--d:.2s"><b>4</b><span>өргөө, төв</span></div>
   </div>
+  <p class="motto-xl rv">Монголын сэргэн мандлын төлөө <span class="gt">хамтдаа урагшилъя</span></p>
 </div></section>
 
 <section class="sec" id="services" style="padding-top:0"><div class="wrap">
@@ -408,8 +410,7 @@ const S=[
   imgs:[["anag1","Засал эмчилгээний танхим"],["anag2","Хүлээлгийн булан"]],
   body:`<p class="lead">Эртний анагаахуйн эрдмийг Тэнгэрийн домнохуйн эрдэмтэй хослуулан Монгол хүн бүрийг цоо эрүүл болгохын төлөө зүтгэж буй манай ХайХэм Домнохуйн өргөөний хамт олон таныг урьж байна.</p>
    <p class="lead">Монголоо сайхан болгоё, Монголчуудаа эрүүл байлгая гэсэн чинхүү сэтгэл өвөрлөн, өндөр өвгөдийн оюун билиг, суу ухаан дор хичээн суралцаж, хийж бүтээж явахад</p>
-   <p class="poem">Тэнгэрт аяндаа тэтгэгдэж<br>Газарт аяндаа ивээгдэж<br>Хэнээс ч гуйх хэрэггүй<br>Хаанаас ч эрэх шаардлагагүй<br>Оройн дээд эрдэм мэдлэг<br>Онцгой гойд шид хүч, яснаас ясаанд<br>Цуснаас цусанд өвлөгдөн ирдгийн баталгаа</p>
-   <p class="motto">Монголын сэргэн мандлын төлөө хамтдаа урагшилъя</p>
+   <p class="poem">Тэнгэрт аяндаа тэтгэгдэж<br>Газарт аяндаа ивээгдэж<br>Хэнээс ч гуйх хэрэггүй<br>Хаанаас ч эрэх шаардлагагүй<br>Оройн дээд эрдэм мэдлэг<br>Онцгой гойд шид хүч, яснаас ясанд<br>Цуснаас цусанд өвлөгдөн ирдгийн баталгаа</p>
    <h4>Үйл ажиллагаа, засал эмчилгээ</h4>${L(["Сэтгэлийн өвчнийг анагаах засал эмчилгээ","Сүнсний өвчнийг анагаах засал эмчилгээ","Далд ухамсар, хурд, сүнсний засал эмчилгээ","Махан биеийн чилээ, зовиурыг анагаах засал, бариа засал","Ядаргаа тайлах, нойргүйдлийг арилгах, айдас арилгах засал","Тархи сэргээх, ой тогтоолт сайжруулах засал эмчилгээ","Био эрчмийн цахилгаан бариа засал","Хөдөлгөөн засал, амьсгалын засал"])}`},
  {id:"takh",nav:"Тахилга",bg:"dark",title:"Тахилга тайлгууд",br:"tsonj",
   imgs:[["takh1","Их тахилга"],["takh2","Галын тахилга"],["takh3","Хээрийн өргөө"]],
