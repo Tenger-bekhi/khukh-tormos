@@ -18,7 +18,7 @@
 <style>
 :root{--night:#1a1113;--plum:#5a3f41;--plum2:#3d2a2c;--rose:#d9b2b0;--gold:#d2a54c;--paper:#f8f4f1;--ink:#2a1d1f;--mute:#6f5d5e;--line:#e7dcd8;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:116px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:150px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Open Sans",Arial,sans-serif;overflow-x:hidden}
 h1,h2,h3,h4{font-family:Montserrat,Arial,sans-serif;line-height:1.1;margin:0;font-weight:600}
 p{margin:0}
@@ -41,12 +41,13 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(26,17,19,.82);-w
 header .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px Montserrat,Arial,sans-serif;white-space:nowrap}
 .brand img{width:34px;height:34px;object-fit:contain}
-header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+header nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 header nav::-webkit-scrollbar{display:none}
 header nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;color:#e9d9d7}
 header nav a:hover{background:rgba(255,255,255,.1)}
 header .cta{min-height:42px;padding:10px 18px;font-size:15px;flex:none}
-@media(max-width:980px){header .wrap{flex-wrap:wrap;gap:0 12px}header .cta{margin-left:auto}header nav{order:3;width:100%;margin:0 -8px;padding-bottom:8px}}
+header .wrap{flex-wrap:wrap;gap:0 12px}header .cta{margin-left:auto}header nav{order:3;width:100%;margin:0 -8px;padding-bottom:8px}
+@media(min-width:1000px){header nav{flex-wrap:wrap;overflow:visible}}
 
 /* hero */
 .hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;color:#fff;background:#120b0c url(img/intro.jpg) center/cover no-repeat;padding-top:150px}
@@ -115,7 +116,7 @@ header .cta{min-height:42px;padding:10px 18px;font-size:15px;flex:none}
 @media(max-width:860px){.svc{grid-template-columns:1fr}.svc.rev .gal{order:0}}
 
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:sticky;top:88px}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:sticky;top:160px}
 .gal button{padding:0;min-height:0;border-radius:16px;overflow:hidden;background:#d9cfcb;grid-column:span var(--s,3);aspect-ratio:1;position:relative;display:block}
 .gal button:first-child,.gal button.w{grid-column:span 6;aspect-ratio:4/3}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
@@ -182,7 +183,7 @@ select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),l
 
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo-white.png" alt="">Тэнгэр Бэхи Өргөө</a>
-  <nav aria-label="Цэс"><a href="#suns">Сүнс</a><a href="#tenger">Тэнгэр</a><a href="#anag">Анагаахуй</a><a href="#takh">Тахилга</a><a href="#amralt">Сувилал</a><a href="#tarkhi">Хүүхэд</a><a href="#surgalt">Сургалт</a></nav>
+  <nav aria-label="Үйлчилгээ" id="nav"></nav>
   <button class="b-gold cta" type="button" data-book="">Цаг авах</button>
 </div></header>
 
@@ -239,42 +240,42 @@ const B={
 };
 const L=(a,c)=>`<ul class="${c||"blist"}">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 const S=[
- {id:"suns",bg:"",title:"Сүнс, хүрд, далд ухамсрын оношилгоо, засал",short:"Сүнс, хүрдний оношилгоо",br:"tuv",
+ {id:"suns",bg:"",title:"Сүнс, хүрд, далд ухамсрын оношилгоо, засал",br:"tuv",
   imgs:[["suns","Засал эмчилгээний өрөө"]],
   body:`<h4>Оношилгоо</h4>${L(["Сүнсний оношилгоо","Сүнсний гарвал, өгөгдөл, авьяас билиг, тохирох ажил мэргэжлийн оношилгоо","Хүрдний оношилгоо","Биед холбоос үүсгэсэн гадны биетийн оношилгоо"])}
    <h4>Засал</h4>${L(["Сүнсний гэмтэл, эрчим засал","Сүнсэн дэх харваа, намнаа, дайрлагыг илрүүлэх үзлэг, засал, цэвэрлэгээ","Хүрдний засал","Гаднын биетийг салгах тусгай засал"])}`},
- {id:"tenger",bg:"plum",title:"Тэнгэрийн болон удмын оношилгоо, засал",short:"Тэнгэр, удмын засал",br:"tuv",
+ {id:"tenger",bg:"plum",title:"Тэнгэрийн болон удмын оношилгоо, засал",br:"tuv",
   imgs:[["tenger",""]],
   body:`<h4>Тэнгэрийн оношилгоо, заслууд</h4>${L(["Ханийн тэнгэр","Үрийн тэнгэр","Эд баялагийн тэнгэр","Эжий тэнгэр","Эцэг тэнгэр","Хүргэн бэрийн тэнгэр","Эвийн тэнгэр","Ангийн тэнгэр","Андын тэнгэр","Бусад тэнгэрүүд"],"chips")}
    <h4>Удмын жатга, хорлол — оношилгоо, заслууд</h4>
    <h4>Оршихуйн эздийн оношилгоо, заслууд</h4>${L(["Лус тив","Хурмаст тив","Савдаг тив","Эрлэг тив","Там тив / Галын засал","Шим мандал","Хас"],"chips")}`},
- {id:"anag",bg:"",title:"Анагаахуйн өргөө",kick:"Хайхэм өргөө",short:"Хайхэм Анагаахуйн өргөө",br:"anag",logo:["anag-logo","Хайхэм Домнохуйн өргөө"],
+ {id:"anag",bg:"",title:"Анагаахуйн өргөө",kick:"Хайхэм өргөө",br:"anag",logo:["anag-logo","Хайхэм Домнохуйн өргөө"],
   imgs:[["anag1","Засал эмчилгээний танхим"],["anag2","Хүлээлгийн булан"]],
   body:`<p class="lead">Эртний анагаахуйн эрдмийг Тэнгэрийн домнохуйн эрдэмтэй хослуулан Монгол хүн бүрийг цоо эрүүл болгохын төлөө зүтгэж буй манай ХайХэм Домнохуйн өргөөний хамт олон урьж байна.</p>
    <p class="lead">Монголоо сайхан болгоё, Монголчуудаа эрүүл байлгая гэсэн чинхүү сэтгэл өвөрлөн, өндөр өвгөдийн оюун билиг, суу ухаан дор хичээн суралцаж, хийж бүтээж явахад</p>
    <p class="poem">Тэнгэрт аяндаа тэтгэгдэж<br>Газарт аяндаа ивээгдэж<br>Хэнээс ч гуйх хэрэггүй<br>Хаанаас ч эрэх шаардлагагүй<br>Оройн дээд эрдэм мэдлэг<br>Онцгой гойд шид хүч, яснаас ясаанд<br>Цуснаас цусанд өвлөгдөн ирдгийн баталгаа</p>
    <p class="motto">Монголын сэргэн мандлын төлөө хамтдаа урагшилья.</p>
    <h4>Үйл ажиллагаа, засал эмчилгээ</h4>${L(["Сэтгэлийн өвчнийг анагаах засал эмчилгээ","Сүнсний өвчнийг анагаах засал эмчилгээ","Далд ухамсар, хурд, сүнсний засал эмчилгээ","Махан биеийн чилээ, зовиурыг анагаах засал, бариа засал","Ядаргаа тайлах, нойргүйдлийг арилгах, айдас арилгах засал","Тархи сэргээх, ой тогтоолт сайжруулах засал эмчилгээ","Био эрчмийн цахилгаан бариа засал","Хөдөлгөөн засал, амьсгалын засал"])}`},
- {id:"takh",bg:"dark",title:"Тахилга тайлгууд",short:"Галын тахилгууд",br:"tsonj",
+ {id:"takh",bg:"dark",title:"Тахилга тайлгууд",br:"tsonj",
   imgs:[["takh1","Их тахилга"],["takh2","Галын тахилга"],["takh3","Хээрийн өргөө"]],
   body:`<p class="lead">Галын эзэд, онгод, өвөг дээдсийнхээ буян заяаг тосож, оршихуйн эздийн хамгаалалтад орох галын тахилгууд.</p>
    <h4>Их тахилгууд</h4>
    <p class="lead" style="margin-top:0">Жил бүрийн өдөр, шөнө тэнцдэг өдөр, нар буцдаг өдөр, хамгийн урт шөнө, хамгийн богино өдөр гэх мэт онцгой өдрүүдийг тохиолдуулан Болор ээж тахилга, Удган ээж тахилга, Солир ээж тахилга, Аугаа эриний тахилга гэх мэт Их тахилгуудыг энэхүү өргөөндөө хийж байна.</p>
    <div class="dates"><div><b>3/22</b><span>хаврын тэнцэл</span></div><div><b>6/22</b><span>зуны туйл</span></div><div><b>9/22</b><span>намрын тэнцэл</span></div><div><b>12/22</b><span>өвлийн туйл</span></div></div>
    <h4>Тахилгууд</h4>${L(["Голомтын галын засал, тахилга","Удмын галын засал, тахилга","Ургийн галын засал, тахилга","Өргөө гэрийн галын тахилга","Олон нийтийн их тахилгууд"])}`},
- {id:"amralt",bg:"",title:"Хайхэм сувилал",kick:"Амралт сувилал · Цонжин болдог",short:"Амралт сувилал",br:"tsonj",cta:"Бүртгүүлэх",
+ {id:"amralt",bg:"",title:"Хайхэм сувилал",kick:"Амралт сувилал · Цонжин болдог",br:"tsonj",cta:"Бүртгүүлэх",
   imgs:[["amr3","Монгол гэр"],["amr2","Гэрийн дотор"],["amr1","Байгалийн цэвэр агаар"],["amr4","Эрүүл хүнс"],["amr5","00, душ"]],
   body:`<div class="big"><div><b>10</b><span>хоногийн хөтөлбөр</span></div><div><b>10</b><span>өөр эмчилгээ өдөр бүр</span></div></div>
    <p class="lead">10 хоногийн хөтөлбөртэй 10 өөр эмчилгээ өдөр бүр явагддаг.</p>
    <h4>Хөтөлбөрт</h4>${L(["Домч, засалч багш нарын эмчилгээ","Өглөө, өдөр, оройн засал эмчилгээ, сувилал","5 цул, 6 сав эрхтний эрчмийн нөхөн сэргээлт","Ядарсан, чангарсан, тамирдсан биеийн нөхөн сэргээлт"])}
    <h4>Нөхцөл</h4>${L(["Байгалийн цэвэр агаар","Эрүүл хүнс","Монгол гэр","00, душ"],"chips")}`},
- {id:"tarkhi",bg:"",title:"Тархи хөгжлийн Хүн үр төв",kick:"Хүүхэд хөгжил · 6–14 нас",short:"Хүүхэд хөгжил",br:"tarkhi",logo:["kids-logo","Эрдэм шинжилгээ, судалгаа хөгжлийн Хүн төв"],
+ {id:"tarkhi",bg:"",title:"Тархи хөгжлийн Хүн үр төв",kick:"Хүүхэд хөгжил · 6–14 нас",br:"tarkhi",logo:["kids-logo","Эрдэм шинжилгээ, судалгаа хөгжлийн Хүн төв"],
   imgs:[["kid1","Амьсгалын дасгал"],["kid2","Үг яриаг хөгжүүлэх"],["kid3","Оюуны тоглоом"],["kid4","Хамтын хичээл"]],
   body:`<p class="lead">6–14 насны хүүхдийн тархи, зүрхийг хөгжүүлэх сургалт. Дараах хөтөлбөрийн дагуу хүүхдийг өв тэгш хөгжүүлж, Монгол хүний язгуур чанарыг сэргээж, авьяастан, суутан, сод хүмүүнийг бэлтгэж эхэллээ.</p>
    <h4>22 хөтөлбөр</h4>${L(["Мэдрэхүйг хөгжүүлэх","Амьсгалыг хөгжүүлэх","Ухамсрыг хөгжүүлэх","Үг, яриаг хөгжүүлэх","Бодлыг хөгжүүлэх","Зүрх, сэтгэлийг хөгжүүлэх","Цээжийг хөгжүүлэх","Ой тогтоолтыг хөгжүүлэх","Авьяасыг хөгжүүлэх","Сэтгэхүйг хөгжүүлэх","Зөн билигийг хөгжүүлэх","Оюуныг хөгжүүлэх","Ухааныг хөгжүүлэх","Хүнийг хөгжүүлэх","Гавлыг хөгжүүлэх","Суу билигийг хөгжүүлэх","Генийг хөгжүүлэх","Хүйг хөгжүүлэх","Соёлоор хөгжүүлэх","Язгуурыг хөгжүүлэх","Угсааг хөгжүүлэх","Үйл хөдлөлийг хөгжүүлэх"],"prog")}
    <p class="motto">ХҮН боловсролтон болгох</p>
    <h4>Хүүхдэд гарах үр дүн</h4>${L(["Суралцах чадвар дээшилнэ","Стресс, уур бухимдлаа барьж сурна","Анхаарал төвлөрөлт сайжирна","Бие махбодын чилээрхэл арилна","Зүрх сэтгэлийн траум эдгэрнэ","Харилцаа хандлага нь зөөлөн болно"])}`},
- {id:"surgalt",bg:"plum",title:"Сургалтууд",kick:"“Хөх төрмөс” төвийн сургалтууд",short:"Сургалтууд",br:"tuvS",cta:"Бүртгүүлэх",wide:1,
+ {id:"surgalt",bg:"plum",title:"Сургалтууд",kick:"“Хөх төрмөс” төвийн сургалтууд",br:"tuvS",cta:"Бүртгүүлэх",wide:1,
   imgs:[["courses",""]],
   body:`${L(["Эртний их мэргэдийн ухааныг өртөөлөн буулгасан 16 боть судар хэвлэгдэн, уншигчдын хүртээл болсон билээ.","Шинжлэх ухааны мэдлэгийг Монгол өвгөдийн ухаан, өв соёлтой хамтруулан тайлж таниулах олон төрлийн сургалт, заслууд явуулж байна."],"olist")}
    <h4>Үүнд:</h4>
@@ -288,6 +289,8 @@ const ico={ph:'<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6
  pin:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>'};
 
 
+// nav
+$("nav").innerHTML=S.map(s=>`<a href="#${s.id}">${s.title}</a>`).join("");
 // sections
 const gal=s=>{const n=s.imgs.length,span=n>1?(6%(n-1)==0?6/(n-1):3):6;
  return `<div class="gal">${s.imgs.map(([f,c])=>`<button type="button" data-lb="img/${f}.jpg" style="--s:${span}"${n==2?' class="w"':""} aria-label="Зураг томруулах"><img src="img/${f}.jpg" alt="${esc(c||s.title)}" loading="lazy" decoding="async">${c?`<figcaption>${esc(c)}</figcaption>`:""}</button>`).join("")}</div>`};
@@ -308,7 +311,7 @@ lb.addEventListener("click",e=>{if(e.target==lb)lb.close()});
 
 // booking
 const dlg=$("dlg"),f=$("f");
-$("svc").innerHTML=S.map(s=>`<option value="${s.id}">${esc(s.short)} — ${esc(B[s.br].name)}</option>`).join("");
+$("svc").innerHTML=S.map(s=>`<option value="${s.id}">${s.title}</option>`).join("");
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 $("dt1").min=iso(new Date());
 $("slots").innerHTML=SLOTS.map(t=>`<button type="button" aria-pressed="false" data-t="${t}">${t}</button>`).join("");
@@ -327,7 +330,7 @@ f.addEventListener("submit",e=>{e.preventDefault();
  const miss=[!nm&&"нэр",ph.length<8&&"8 оронтой утасны дугаар",!d&&"өдөр",!t&&"цаг"].filter(Boolean);
  if(miss.length){$("er").textContent="Дутуу: "+miss.join(", ");return}
  const s=S.find(x=>x.id==$("svc").value),b=B[s.br],[y,m,dd]=d.split("-");
- const txt=`Сайн байна уу! ${s.cta||"Цаг авах"} хүсэлтэй байна.\nҮйлчилгээ: ${s.short}\nӨргөө: ${b.name}\nӨдөр: ${y}.${m}.${dd}, ${t}\nНэр: ${nm}\nУтас: ${ph}${$("nt").value.trim()?"\nТайлбар: "+$("nt").value.trim():""}`;
+ const txt=`Сайн байна уу! ${s.cta||"Цаг авах"} хүсэлтэй байна.\nҮйлчилгээ: ${s.title}\nӨргөө: ${b.name}\nӨдөр: ${y}.${m}.${dd}, ${t}\nНэр: ${nm}\nУтас: ${ph}${$("nt").value.trim()?"\nТайлбар: "+$("nt").value.trim():""}`;
  $("msg").textContent=txt;
  $("dact").innerHTML=`<button class="b-plum" type="button" id="copy">Мессеж хуулах</button><a class="btn b-gold" href="${fb(s.id)}" target="_blank" rel="noopener">Messenger-ээр бичих</a>`+b.ph.map(p=>`<a class="btn b-line" style="color:var(--plum)" href="tel:${p}">Залгах ${fmt(p)}</a>`).join("")+`<a class="btn b-line" style="color:var(--plum)" href="sms:${b.ph[0]}?body=${encodeURIComponent(txt)}">SMS илгээх</a>`;
  $("cp").textContent="";f.hidden=true;$("done").hidden=false;
