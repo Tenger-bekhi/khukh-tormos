@@ -14,7 +14,7 @@
 <link rel="icon" href="img/logo-dark.png">
 <link rel="apple-touch-icon" href="img/logo-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700;800&family=Onest:wght@400;500;600&family=Open+Sans:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f0eb;--card:#fff;--ink:#0e0d12;--ink2:#2b2a31;--mute:#6d6b74;--line:rgba(14,13,18,.09);--dark:#0c0b10;--dark2:#16151c;--acc:#ff7a45;--grad:linear-gradient(110deg,#ffc36b 0%,#ff7a59 45%,#b07bff 100%);--plum:#0e0d12;--r:28px;--disp:Geologica,"Segoe UI",Arial,sans-serif;--sans:Onest,"Segoe UI",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -220,7 +220,9 @@ header.solid .bar{background:rgba(14,13,18,.8)}
 @media(max-width:900px){.gal{position:static}}
 
 /* special blocks */
-.poem{margin-top:22px;padding:22px 24px;border-radius:22px;background:var(--bg);font:500 17px/1.7 var(--disp);letter-spacing:-.01em;color:var(--ink2)}
+.poem{position:relative;margin:28px 0 4px;padding:6px 0 6px 30px;font:italic 400 clamp(19px,1.7vw,22px)/1.85 "Open Sans",var(--sans);letter-spacing:-.01em;color:#4a3a3c}
+@media(max-width:560px){.poem{font-size:17px;line-height:1.8;padding-left:22px}}
+.poem::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:linear-gradient(180deg,#e0b458,#d2a54c 60%,#c8913f)}
 .dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
 .dates div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 12px}
 .dates b{display:block;font:700 26px/1 var(--disp);letter-spacing:-.04em}
