@@ -141,7 +141,6 @@ header .wrap{flex-wrap:wrap;gap:0 12px}header .cta{margin-left:auto}header nav{o
 .motto{margin-top:18px;font:700 22px Montserrat,Arial,sans-serif;color:var(--plum)}
 .courses{columns:2 240px;column-gap:32px;margin:0;padding-left:20px}
 .courses li{break-inside:avoid;margin-bottom:8px}
-.courses li.new{font-weight:600;color:var(--gold)}
 .cimg{margin-top:32px;border-radius:20px;overflow:hidden;padding:0;min-height:0;width:100%;display:block;background:transparent}
 
 .socs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -292,7 +291,7 @@ const S=[
   imgs:[["courses",""]],
   body:`${L(["Эртний их мэргэдийн ухааныг өртөөлөн буулгасан 16 боть судар хэвлэгдэн, уншигчдын хүртээл болсон билээ.","Шинжлэх ухааны мэдлэгийг Монгол өвгөдийн ухаан, өв соёлтой хамтруулан тайлж таниулах олон төрлийн сургалт, заслууд явуулж байна."],"olist")}
    <h4>Үүнд:</h4>
-   <ul class="courses">${["Чингис хааны 13 алтан зөн","Огторгуйн алтан зурхай","Күэн боловсрол","Улаачийн мэдвэл зохихуй","Тэнгэрийн изгү домч","Бөө гэгээн тархитан","Сүнс, сэтгэл засал","Зөнгийн сургалт","Дом, домын амь","Хувь заяаны мэргэч, мутра мэргэ","Оршихуйн алтан олом","Сүнсний онол","Квант толь, толин шид","АмьСүүУсҮсГал ба Амьсгал","Эсээ хайрлая, эсийн тухай","ДомЧинЧу","Өөрийгөө сэргээн програмчлах","Огторгуйн соматик","Ховс Эко","Шидийн сургалтууд","Оддын бясалгал","Бусад сургалтууд"].map(x=>`<li${x=="Бөө гэгээн тархитан"?' class="new"':""}>${x}</li>`).join("")}</ul>`}
+   <ul class="courses">${["Чингис хааны 13 алтан зөн","Огторгуйн алтан зурхай","Күэн боловсрол","Улаачийн мэдвэл зохихуй","Тэнгэрийн изгү домч","Бөө гэгээн тархитан","Сүнс, сэтгэл засал","Зөнгийн сургалт","Дом, домын амь","Хувь заяаны мэргэч, мутра мэргэ","Оршихуйн алтан олом","Сүнсний онол","Квант толь, толин шид","АмьСүүУсҮсГал ба Амьсгал","Эсээ хайрлая, эсийн тухай","ДомЧинЧу","Өөрийгөө сэргээн програмчлах","Огторгуйн соматик","Ховс Эко","Шидийн сургалтууд","Оддын бясалгал","Бусад сургалтууд"].map(x=>`<li>${x}</li>`).join("")}</ul>`}
 ];
 const SLOTS=["10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -311,7 +310,7 @@ const gal=s=>{const n=s.imgs.length,span=n>1?(6%(n-1)==0?6/(n-1):3):6;
 $("sections").innerHTML=S.map((s,i)=>{const b=B[s.br];
  const info=`<div>${s.logo?`<div class="badge"><img src="img/${s.logo[0]}.jpg" alt=""><span>${s.logo[1]}</span></div>`:""}<span class="kick">${s.kick||b.name}</span><h2>${s.title}</h2>${s.body}
   <div class="ct"><div>${ico.ph}<span>${b.ph.map(p=>`<a href="tel:${p}">${fmt(p)}</a>`).join(", ")}</span></div><div>${ico.pin}<span>${esc(b.addr)}${s.kick?", "+esc(b.name):""}</span></div></div>
-  <div class="act"><button class="${s.bg?"b-gold":"b-plum"}" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a><a class="btn b-line" href="${s.id=="anag"?ANAG_FB:PAGE}" target="_blank" rel="noopener">Facebook</a></div></div>`;
+  <div class="act"><button class="${s.bg?"b-gold":"b-plum"}" type="button" data-book="${s.id}">${s.cta||"Цаг авах"}</button><a class="btn b-line" href="tel:${b.ph[0]}">Залгах</a>${s.id=="anag"?"":`<a class="btn b-line" href="${PAGE}" target="_blank" rel="noopener">Facebook</a>`}</div></div>`;
  if(s.wide)return `<section class="band ${s.bg}" id="${s.id}"><div class="wrap"><div class="svc">${info}<div><button type="button" class="cimg" data-lb="img/${s.imgs[0][0]}.jpg" aria-label="Зураг томруулах"><img src="img/${s.imgs[0][0]}.jpg" alt="Сургалтуудын зурагт хуудас" loading="lazy"></button></div></div></div></section>`;
  return `<section class="band ${s.bg}" id="${s.id}"><div class="wrap"><div class="svc${i%2?" rev":""}">${gal(s)}${info}</div></div></section>`}).join("");
 
