@@ -155,8 +155,8 @@ def add_text(frame, lines, alpha, y0, size=58):
         d.text(((W - w) / 2, y), ln, fill=255, font=font)
         y += int(size * 1.32)
     m = np.asarray(txt, np.float32)[..., None] / 255.0
-    shadow = np.asarray(txt.filter(ImageFilter.GaussianBlur(9)), np.float32)[..., None] / 255.0
-    frame = frame * (1 - 0.65 * alpha * np.clip(shadow * 1.6, 0, 1))
+    shadow = np.asarray(txt.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(14)), np.float32)[..., None] / 255.0
+    frame = frame * (1 - 0.8 * alpha * np.clip(shadow * 1.8, 0, 1))
     frame = frame * (1 - alpha * m) + alpha * m * np.array([0.97, 0.99, 1.0], np.float32)
     return frame
 
@@ -504,35 +504,40 @@ CAPTIONS = [
     (82.0, 84.0, ["Дараагийн гурван", "хоног сэтгэлээ"]),
     (84.0, 86.8, ["ариун тунгалаг", "байлгахыг зөвлөдөг ажээ."]),
 ]
-END_TITLE = "Өв соёлоо саная"
+END_TITLE = "☀ НАРНЫ УГААЛГА"
+END_SUB = "Өв соёлоо саная"
 
 # Үзэгдлүүд: (эхлэх, дуусах, зураг, камерын түлхүүрүүд [(t, cx, cy, s)], эффектүүд)
 # Координатууд 2x томруулсан зургийн пикселээр, s — 1080 өргөнтэй гаралтын масштаб.
 SEGMENTS = [
-    # Эртний соёлууд, өвөг дээдэс нарыг хүндэлсэн нь — тэнгэр дэх өвгөд
-    (0.0, 9.0, 2, [(0, 1250, 600, 1.2), (9, 1000, 650, 1.35)], ("sun",)),
-    # Энэтхэг / Хятад — нарны эрч хүч, амьсгалын дасгал
-    (9.0, 17.0, 2, [(0, 800, 600, 1.5), (8, 950, 650, 1.35)], ("sun",)),
-    (17.0, 26.0, 2, [(0, 1750, 600, 1.45), (9, 1550, 700, 1.3)], ("sun",)),
-    # Япон / Египет — нар шинэ эхлэл, гэрэл гэгээний эх
-    (26.0, 33.3, 2, [(0, 1300, 900, 1.2), (7.3, 1250, 650, 1.3)], ("sun",)),
-    (33.3, 39.0, 2, [(0, 2000, 700, 1.3), (5.7, 1700, 600, 1.45)], ("sun",)),
-    # Монгол өвөг дээдэс: нар, цас, салхи, хийморь сүлд
-    (39.0, 47.0, 1, [(0, 1150, 1250, 0.58), (8, 1100, 1300, 0.8)], ()),
-    # Савдагт дээж өргөх, нарны зүг сүүн дээж
-    (47.0, 56.0, 2, [(0, 1200, 1900, 1.15), (9, 1150, 1800, 1.0)], ("sun",)),
-    # Цасны гялбаагаар ариусах
-    (56.0, 62.0, 1, [(0, 1100, 1250, 0.62), (6, 1100, 1300, 0.72)], ("glint", "sun")),
-    # Наранд мөргөж, чөлөөтэй уйлах
-    (62.0, 69.0, 1, [(0, 1090, 1300, 0.85), (7, 1080, 1330, 1.15)], ("tears",)),
-    # Тархи, мэдрэлийн тогтолцоо сэргэх
+    # 01 HOOK — уулсын цаанаас нар мандах, дараа нь нарыг тойрох дэлхий
+    (0.0, 5.6, "sunrise", None, ()),
+    (5.6, 9.0, "orbit", None, ()),
+    # 02 Энэтхэг — Сурья Намаскар
+    (9.0, 17.0, "india", None, ()),
+    # 03 Хятад — манант уул, Цигун, Инь-Ян
+    (17.0, 26.0, "china", None, ()),
+    # 04 Япон — далайн мандлаас нар, торий хаалга, Аматэрасү
+    (26.0, 33.3, "japan", None, ()),
+    # 05 Эртний Египет — пирамид, Ра, сүмд тусах туяа
+    (33.3, 39.0, "egypt", None, ()),
+    # 06 Монголын уламжлал — цаст тал, дээлтэй хүмүүс; хийморь сүлд
+    (39.0, 43.5, "steppe", None, ()),
+    (43.5, 47.0, 1, [(0, 1150, 1250, 0.6), (3.5, 1100, 1300, 0.75)], ()),
+    # 07 Өргөл — савдагт будаа (гал голомт), нарны зүг сүүн дээж
+    (47.0, 51.0, 2, [(0, 1200, 1900, 1.15), (4, 1150, 1850, 1.05)], ("sun",)),
+    (51.0, 56.0, "offering", None, ()),
+    # 08 Нарны угаалга — цасанд хэвтэж, цасны гялбаа
+    (56.0, 62.0, "snowbath", None, ()),
+    # 09 Мөргөл ба сэтгэл хөдлөл
+    (62.0, 64.3, "bow1", None, ()),
+    (64.3, 69.0, 1, [(0, 1090, 1300, 0.85), (4.7, 1080, 1330, 1.15)], ("tears",)),
     (69.0, 75.0, 1, [(0, 1080, 1320, 1.15), (6, 1100, 1280, 0.7)], ("nerve",)),
     # Гурвантаа мөргөөд гэртээ харих
-    (75.0, 78.3, 2, [(0, 1900, 1500, 1.1), (3.3, 2150, 1550, 1.3)], ("sun",)),
-    # Гэртээ: эмээ арц ганга хомоолоор ариулна
-    (78.3, 83.0, 3, [(0, 1380, 1350, 0.9), (4.7, 1420, 1350, 1.0)], ()),
-    # Сэтгэлээ ариун тунгалаг байлгах — хүүхдийн нүүр, хүжний утаа
-    (83.0, 87.2, 3, [(0, 1650, 1450, 1.3), (4.2, 1720, 1400, 1.5)], ()),
+    (75.0, 79.0, "bow3", None, ()),
+    # Гэртээ арц ганга хомоолоор ариулах, сэтгэлээ тунгалаг байлгах
+    (79.0, 83.2, 3, [(0, 1380, 1350, 0.9), (4.2, 1420, 1350, 1.0)], ()),
+    (83.2, 87.2, 3, [(0, 1650, 1450, 1.3), (4.0, 1720, 1400, 1.5)], ()),
 ]
 TOTAL = 90.0
 XF = 0.8
@@ -586,8 +591,14 @@ def main():
                         [cv2.IMWRITE_JPEG_QUALITY, 93])
 
     scenes = {1: make_scene1(W, H, scale), 2: make_scene2(W, H, scale), 3: make_scene3(W, H, scale)}
+    import procedural as PR
+    for nm in ("sunrise", "orbit", "india", "china", "japan", "egypt", "steppe", "offering", "snowbath", "toono"):
+        scenes[nm] = getattr(PR, "make_" + nm)(W, H)
+    scenes["bow1"] = PR.make_bow(W, H, n_bows=1, dur=2.3)
+    scenes["bow3"] = PR.make_bow(W, H, n_bows=3, dur=4.0)
+    tex = PR.canvas_texture(W, H)
     logo = make_end(W, H)
-    lw = int(W * 0.30)
+    lw = int(W * 0.16)
     logo = cv2.resize(logo, (lw, int(logo.shape[0] * lw / logo.shape[1])), interpolation=cv2.INTER_AREA)
     la = logo[..., 3:4].astype(np.float32) / 255.0
     lc = logo[..., :3].astype(np.float32) / 255.0
@@ -602,8 +613,10 @@ def main():
     def seg_frame(seg, t):
         a, b, sid, keys, fx = seg
         lt = t - a
-        sc = [(kt, x, y, s_) for kt, x, y, s_ in keys]
-        f = scenes[sid](lt, sc, fx)
+        if isinstance(sid, str):
+            f = scenes[sid](lt, fx) * tex
+        else:
+            f = scenes[sid](lt, keys, fx)
         if "sun" in fx:
             rays = (0.5 + 0.5 * np.cos(ang * 22 + lt * 0.25)) ** 6 * (0.5 + 0.5 * np.cos(ang * 9 - lt * 0.17))
             sun = (fall * (0.10 + 0.22 * rays))[..., None]
@@ -644,16 +657,18 @@ def main():
             last = frame
         else:
             u = t - t_end
-            dark = smooth(u / 1.0)
-            bl = cv2.GaussianBlur(last, (0, 0), 1 + 14 * dark)
-            frame = bl * (1 - 0.6 * dark)
-            la_ = la * smooth((u - 0.3) / 0.8)
-            y0 = int(H * 0.34)
+            frame = scenes["toono"](u)
+            frame = frame * (1 - 0.35 * smooth((u - 0.6) / 0.8))
+            if u < XF:
+                frame = last * (1 - smooth(u / XF)) + frame * smooth(u / XF)
+            frame = add_text(frame, [END_TITLE], smooth((u - 0.5) / 0.6), int(H * 0.66), int(80 * fs))
+            frame = add_text(frame, [END_SUB], smooth((u - 0.9) / 0.6), int(H * 0.66 + 120 * fs), int(62 * fs))
+            la_ = la * smooth((u - 1.2) / 0.6)
+            y0 = int(H * 0.82)
             x0 = (W - lw) // 2
             h = logo.shape[0]
             roi = frame[y0:y0 + h, x0:x0 + lw]
-            frame[y0:y0 + h, x0:x0 + lw] = roi * (1 - la_) + lc * la_
-            frame = add_text(frame, [END_TITLE], smooth((u - 0.5) / 0.7), y0 + h + int(60 * fs), int(72 * fs))
+            frame[y0:y0 + h, x0:x0 + lw] = roi * (1 - la_[:roi.shape[0]]) + lc[:roi.shape[0]] * la_[:roi.shape[0]]
         for (a0, a1, lines) in CAPTIONS:
             if a0 <= t <= a1:
                 al = smooth((t - a0) / 0.25) * smooth((a1 - t) / 0.25)
